@@ -25,8 +25,6 @@ const int HOME[4] = {80, 90, 180, 37};
 const int ANG_MIN[4] = {0, 0, 0, 0};
 const int ANG_MAX[4] = {180, 180, 180, 180};
 const int US_MIN = 500, US_MAX = 2500;
-// Curso nominal correspondente a 500..2500 us. Confirmar na unidade real.
-// Cada canal recebe sua conversao individual, sem espelhamento.
 const int CURSO_SERVO[4] = {180, 270, 180, 180};
 // Ajuste fino do centro somente com o mecanismo desacoplado e apoiado.
 const int CENTRO_SERVO_US[4] = {1500, 1500, 1500, 1500};
