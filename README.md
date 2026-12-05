@@ -30,7 +30,7 @@ O DUM-E foi desenvolvido como TCC do curso Técnico em Automação Industrial da
 | [Dashboard](dashboard/) | Painel HTML original V10 e instruções de conexão |
 | [CAD](CAD/) | Arquivo STEP de montagem fornecido pela equipe |
 | [Hardware](hardware/) | Esquema elétrico fornecido, com cinco servos na ilustração |
-| [Documentação](documentation/) | [Artigo com e-mails removidos](documentation/TCC-DUM-E.pdf) e [comparação das revisões](documentation/REVISOES.md) |
+| [Documentação](documentation/) | [Artigo](documentation/TCC-DUM-E.pdf) e [comparação das revisões](documentation/REVISOES.md) |
 | [Galeria](assets/) | Fotografia do protótipo e vistas do CAD |
 
 ## Montagem e operação
