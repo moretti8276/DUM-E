@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DUM-E · Controle robótico</title>
+<script>// Restore only the appearance preference, before the first page paint.
+(()=>{
+ let theme='light';
+ try{if(localStorage.getItem('dum-e-ui-theme')==='dark')theme='dark';}catch{}
+ document.documentElement.dataset.theme=theme;
+})();
+</script>
+<style>
+:root{font-family:system-ui,sans-serif;color:#edf3f7;background:#10171e;color-scheme:dark}*{box-sizing:border-box}body{max-width:840px;margin:32px auto;padding:0 20px}h1{font-size:27px;margin-bottom:8px}p{line-height:1.6;color:#b7c7d3}.box,.card{background:#1b2833;border:1px solid #364b5b;border-radius:12px;padding:20px;margin-bottom:18px}.row{display:flex;gap:15px;justify-content:space-between;align-items:center;flex-wrap:wrap}button{font:inherit;font-weight:600;background:#85e4bd;color:#12291e;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{margin:0}h2{font-size:18px;margin:0}small{display:block;color:#a8becd;margin:8px 0 16px}output{font-size:23px;color:#91ebc8}input{width:100%;accent-color:#85e4bd}fieldset{border:0;padding:0;margin:20px 0}kbd{font:inherit;background:#304456;border:1px solid #668092;border-radius:4px;padding:2px 8px}.pressed{border-color:#85e4bd;box-shadow:0 0 0 1px #85e4bd}#error{color:#ffd394;white-space:pre-line}#error:empty{display:none}#status{font-weight:600}a{color:#91ebc8}button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.stop{background:#ffaaa5;color:#3f1515}.toolbar{margin-top:20px}.timings input,.point input[type=number]{width:85px;padding:8px;border:1px solid #668092;border-radius:6px}.point input[type=text]{width:100%;padding:9px;border:1px solid #668092;border-radius:6px;font:inherit}#points{padding:0;list-style:none}.point{border:1px solid #4c6576;border-radius:9px;padding:15px;margin-bottom:14px}.point.current{border-color:#85e4bd;background:#223b39}.point button{padding:8px 12px}.point p{margin:10px 0}.point label{font-size:13px}.point .row{justify-content:flex-start}#storage{font-size:13px}.timings{justify-content:flex-start}#program-status{color:#91ebc8}#route-name{padding:10px;margin:8px 0 16px;border:1px solid #668092;border-radius:6px;font:inherit}#route-preview{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:8px 0;max-width:100%}.route-node{flex:0 0 auto;max-width:220px;padding:12px;border:1px solid #506b7b;border-radius:8px;overflow-wrap:anywhere}.route-node strong{display:block;font-size:14px}.route-node small{font-size:12px;margin:5px 0 0}.route-node.active{border-color:#85e4bd;background:#244d41}.route-arrow{color:#85e4bd}.sync-note{border-left:3px solid #85e4bd;padding-left:12px;font-size:14px}#route-summary{font-size:13px}#motion-bar{position:sticky;top:8px;z-index:5;box-shadow:0 4px 14px #10171e}#motion-bar p{margin:10px 0}#motion-bar #keyboard{font-size:13px}.toolbar{margin-bottom:14px}.speed-row{justify-content:flex-start;margin:16px 0}.speed-row select{font:inherit;padding:10px;border:1px solid #668092;border-radius:6px}.speed-row small{flex-basis:100%;margin:0 0 10px}:root{font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f5f4f7;color:#25252d;color-scheme:light;font-size:16px;--accent:#163b67;--muted:#747480;--border:#e8e7ed}*{box-sizing:border-box}body{max-width:none;margin:0;padding:0;background:#f5f4f7;color:#25252d}.app-main{margin-left:76px;padding:0 36px 50px;max-width:1600px}.sidebar{position:fixed;inset:0 auto 0 0;width:76px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:22px 10px;z-index:20}.brand{text-decoration:none;display:grid;place-items:center;width:40px;height:40px;background:var(--accent);color:#fff;border-radius:14px;font-size:21px;font-weight:800;box-shadow:0 6px 18px #163b6723}.sidebar nav{display:grid;gap:12px;margin-top:40px}.sidebar nav a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;color:#777682;text-decoration:none;transition:background .18s,color .18s}.sidebar nav a:hover,.sidebar nav a.active{color:#163b67;background:#eaf0f8}.sidebar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6}.sidebar footer{margin-top:auto;writing-mode:vertical-rl;color:#8b8994;font-size:12px;letter-spacing:2px}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);margin-bottom:28px}.wordmark{font-size:19px;font-weight:750;letter-spacing:-.5px}.wordmark small{font-size:12px;color:#81808a;font-weight:400;margin:0}.topnav{display:flex;background:#fff;border:1px solid #eeeef1;border-radius:30px;padding:5px;gap:4px;overflow-x:auto}.topnav a{font-size:14px;text-decoration:none;color:#62606b;padding:9px 15px;border-radius:25px;white-space:nowrap}.topnav a:hover,.topnav a.active{background:#2a292f;color:#fff}.local-pill{font-size:12px;color:#75717e;white-space:nowrap}.app-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:20px}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:650;color:#8c8592}.app-header h1{font-size:32px;line-height:1.2;font-weight:650;letter-spacing:-1px;margin:7px 0}.app-header p{margin:0;color:#787480}.hero-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;margin-bottom:22px}.capacity-hero{padding:25px 30px;background:linear-gradient(115deg,#244e83,#163b67 65%,#0d2546);border-radius:18px;color:#fff;position:relative;overflow:hidden;min-height:250px;box-shadow:0 12px 25px #163b6720}.capacity-hero:after{content:'';position:absolute;right:-55px;top:-120px;width:370px;height:370px;border:1px solid #ffffff23;border-radius:50%;box-shadow:0 0 0 35px #ffffff05,0 0 0 70px #ffffff05;pointer-events:none}.hero-label{font-size:13px;font-weight:500;color:#edf3ff;display:flex;justify-content:space-between;gap:10px;position:relative;z-index:1}.hero-tag{padding:5px 10px;border:1px solid #ffffff45;border-radius:20px;font-size:11px}.capacity-number{font-size:62px;letter-spacing:-3px;font-weight:650;line-height:1.2;margin:16px 0 8px}.capacity-number span{font-size:18px;letter-spacing:0;font-weight:400;margin-left:8px;opacity:.9}.capacity-track{height:6px;background:#ffffff30;border-radius:10px;max-width:100%;overflow:hidden}.capacity-fill{height:100%;background:#fff;border-radius:10px;transition:width .45s ease;width:0}.capacity-meta{display:flex;justify-content:space-between;font-size:12px;color:#dce8fa;margin:10px 0 21px;gap:12px}.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.hero-bottom a{background:#fff;color:#163b67;border-radius:25px;padding:9px 15px;text-decoration:none;font-size:13px;font-weight:650}.hero-bottom span{font-size:12px;color:#edf3ff}.connection-card{margin:0!important;display:flex;flex-direction:column;justify-content:center}.connection-title{font-size:15px;color:#54515e;margin:0 0 18px}.connection-card #status{font-size:19px;line-height:1.35}.connection-card .row{gap:16px}.connection-card #connect{width:100%;margin-top:4px}.connection-card .connection-info{font-size:13px;margin:20px 0 0;color:#85808d}.overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}.metric{border:1px solid var(--border);border-radius:14px;background:#fff;padding:20px 22px;position:relative}.metric small{font-size:12px;color:#807a88;letter-spacing:.7px;margin:0 0 12px}.metric strong{font-size:20px;font-weight:600;display:block;line-height:1.3}.metric p{font-size:12px;color:#85818d;margin:8px 0 0}.box,.card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:24px;margin-bottom:22px;box-shadow:0 3px 10px #30204803;min-width:0}.card{margin:0}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}fieldset{margin:24px 0}.card .row{gap:10px}.card h2{font-size:15px}.card output{font-size:24px;color:#163b67;font-weight:600}.card small{font-size:12px;line-height:1.8;min-height:44px;margin:15px 0}.card input[type=range]{margin:10px 0;cursor:pointer}h2{font-size:20px;letter-spacing:-.4px;font-weight:650}h3{font-size:17px;margin:0;font-weight:600}p{color:#6e6879;line-height:1.65;font-size:14px}small{color:#7b7484;line-height:1.6}a{color:#163b67}button{font:inherit;font-size:14px;font-weight:550;background:#163b67;border:1px solid #163b67;color:#fff;border-radius:10px;padding:11px 16px;cursor:pointer;transition:background .18s,box-shadow .18s,transform .18s}button:hover:not(:disabled){background:#102d50;border-color:#102d50;box-shadow:0 3px 9px #102d5020;transform:translateY(-1px)}button:active:not(:disabled){transform:translateY(0)}button:disabled{opacity:.45;cursor:not-allowed}button.stop,#sort-stop,#design-stop{background:#edf2f9;color:#163b67;border:1px solid #cad7e9}#design-stop{white-space:nowrap}#sort-safe,#sort-pick,#save-home,#import,#export,#add-home,#sort-import,#sort-export,#sort-cal button{background:#fff;color:#55505e;border:1px solid #ddd8e3}#sort-safe:hover:not(:disabled),#sort-pick:hover:not(:disabled),#save-home:hover:not(:disabled),#sort-cal button:hover:not(:disabled){background:#f0f4fa}.row{gap:12px}kbd{font:inherit;font-size:11px;background:#f6f4f8;border:1px solid #ded9e5;color:#736781;border-radius:4px;padding:2px 5px}input{accent-color:#163b67}input:not([type=range]):not([type=file]),select,#route-name{background:#faf9fc;border:1px solid #ddd8e4;border-radius:8px;padding:10px;color:#34303c;font:inherit;font-size:14px;max-width:100%}select{margin:5px 0;appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%236b6474' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}.timings input,.point input[type=number]{border-color:#ddd8e4}.speed-row select{background-color:#faf9fc;border-color:#ddd8e4}#motion-bar{position:static;box-shadow:none}#motion-bar p{font-size:14px}#motion-bar #keyboard{font-size:13px;color:#777080}#program-status{color:#163b67}#error{color:#a33f27}#sort-sensor{border:1px solid #e7e2ed;background:#faf8fc;color:#5c516b;padding:14px 17px;border-radius:10px;font-size:14px}#sort-cal{display:flex;gap:8px;flex-wrap:wrap}#sort-cal button{margin:4px 0}#vac-pulse{max-width:140px;display:block;margin:8px 0 16px}.pressed{border-color:#4876b1;box-shadow:0 0 0 2px #4876b120}.point,.route-node{border-color:#e3dce8;background:#fcfbfd}.point.current,.route-node.active{background:#edf3fc;border-color:#6b8fbf}.point input[type=text]{border-color:#ddd8e4}.sync-note{border-color:#4876b1}.route-arrow{color:#4876b1}.route-node small{color:#817486}summary{cursor:pointer;line-height:1.5;color:#433c4d;font-weight:600;padding:7px 0}details>summary::marker{color:#a69cab}section,fieldset,main{scroll-margin-top:24px}#trays-dashboard{padding:26px}.tray-details>summary{font-size:21px;letter-spacing:-.5px;list-style:none;display:flex;align-items:center;gap:12px}.tray-details>summary::-webkit-details-marker{display:none}.section-tag{font-size:11px;padding:5px 9px;border-radius:15px;background:#f7f4fa;color:#86768f;font-weight:500;letter-spacing:0}.tray-instructions{max-width:900px;font-size:13px;color:#8a8292}.tray-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#817689;margin:10px 0 20px}.tray-legend span:before{content:'';display:inline-block;width:9px;height:9px;border:1px solid #bac1cd;border-radius:3px;margin-right:7px;background:#e5e8ed}.tray-legend span:nth-child(2):before{background:#667d9b;border-color:#667d9b}.tray-legend span:nth-child(3):before{background:#f6deb4;border:1px dashed #ba873a}.trays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}.tray-card{border:1px solid #e8e5ed;border-radius:14px;padding:18px 16px 8px;background:linear-gradient(180deg,#fff,#fbfafc);min-width:0;--piece:#e27071;--piece-light:#f3938c;--piece-dark:#ba484f}.tray-card.blue{--piece:#647fe1;--piece-light:#8da7ff;--piece-dark:#485db1}.tray-card.green{--piece:#47aa86;--piece-light:#7cd6ae;--piece-dark:#2e7e64}.tray-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.tray-heading h3{font-size:16px;display:flex;align-items:center;gap:8px}.color-swatch{width:9px;height:9px;border-radius:3px;background:var(--piece)}.tray-count{font-size:12px;color:#7c7584;white-space:nowrap}.tray-scene{position:relative;max-width:350px;margin:16px auto 0;aspect-ratio:320/270}.tray-platform{position:absolute;width:100%;height:100%;filter:drop-shadow(0 8px 7px #36445c12)}.tray-cells{position:absolute;inset:12% 12% 18%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0 7%}.slot-button{position:relative;display:block;width:100%;padding:0!important;border:0!important;border-radius:9px;background:transparent!important;box-shadow:none!important;color:#686e7b!important;min-width:0;transition:transform .22s ease!important}.slot-button:hover:not(:disabled),.slot-button[aria-expanded=true]{transform:translateY(-3px)!important}.slot-button svg{display:block;width:100%;height:100%;overflow:visible}.slot-hole{fill:#cdd3dd;stroke:#aeb7c5;stroke-width:1.5}.slot-target{fill:#dfe4eb;stroke:none;transition:fill .2s}.slot-button:hover .slot-target,.slot-button[aria-expanded=true] .slot-target{fill:#eef1f6}.slot-cube{opacity:0;transform:translateY(-12px);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .25s}.cube-top{fill:var(--piece-light)}.cube-left{fill:var(--piece)}.cube-right{fill:var(--piece-dark)}.slot-button[data-status=occupied] .slot-cube{opacity:1;transform:translateY(0)}.slot-button[data-status=reserved] .slot-cube{opacity:.4;transform:translateY(-3px)}.slot-button[data-status=reserved] .slot-target{fill:#f6e3ba;stroke:#c3903e;stroke-width:2;stroke-dasharray:4 3;animation:reservation 1.6s ease-in-out infinite}.slot-number{position:absolute;left:12%;top:0;font-size:10px;font-weight:700;color:#8b94a3}.slot-state{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:10px;line-height:1.15;color:#727d8e}.slot-button[data-status=occupied] .slot-state{color:var(--piece-dark)}.slot-button[data-status=reserved] .slot-state{color:#936822}.slot-route-dot{display:none;position:absolute;right:12%;top:4%;width:5px;height:5px;border-radius:50%;background:#8493a6}.slot-button[data-configured=true] .slot-route-dot{display:block}.tray-footnote{text-align:center;font-size:11px;color:#9b94a2;margin:4px 0 10px}.sort-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px;border-top:1px solid #eee9f1;padding-top:22px}.sort-actions p{flex-basis:100%;margin:4px 0}.slot-popover{position:fixed;z-index:100;background:#fff;border:1px solid #e4dee9;border-radius:16px;padding:20px;box-shadow:0 20px 60px #34233a25;max-height:calc(100dvh - 24px);overflow-y:auto;animation:popover-in .16s ease}.slot-popover[hidden]{display:none}.slot-menu-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.slot-menu-head h3{margin:7px 0 0;font-size:17px}.slot-menu-head .eyebrow{font-size:10px}#slot-menu-close{padding:0;width:28px;height:28px;flex-shrink:0;border:0;background:#f4f1f6;color:#807289;font-size:23px;line-height:1}.slot-popover>button{width:100%;text-align:left;margin:4px 0;font-size:14px}#slot-occupy,#slot-teach{background:#faf8fc;color:#64596e;border-color:#e5deeb}#slot-menu-status{font-size:13px;margin:14px 0 10px}#slot-menu-lock{color:#9a691e;font-size:13px}#slot-menu-lock:empty{display:none}.slot-popover small{font-size:11px;margin-bottom:0}.slot-popover details{margin:12px 0}.slot-popover summary{font-size:13px}#slot-route-list{padding-left:22px;font-size:12px;line-height:1.8;color:#74667e}.app-main>p{font-size:12px;color:#92869c}.metric-flash{animation:value-update .35s ease}.capacity-hero,.metric,.tray-card{animation:card-in .45s ease both}.metric:nth-child(2){animation-delay:.06s}.metric:nth-child(3){animation-delay:.12s}.tray-card:nth-child(2){animation-delay:.08s}.tray-card:nth-child(3){animation-delay:.16s}@keyframes card-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}@keyframes value-update{0%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}@keyframes popover-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}@keyframes reservation{50%{opacity:.45}}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #416da9;outline-offset:3px}button,section{touch-action:manipulation}
+@media(min-width:1500px){.app-main{padding-left:55px;padding-right:55px}}@media(max-width:1150px){.app-main{padding:0 24px 40px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topnav a{padding:8px 11px;font-size:13px}.local-pill{display:none}.trays{gap:10px}.tray-card{padding:14px 9px 5px}.tray-heading{flex-wrap:wrap}.tray-heading h3{font-size:15px}.hero-grid{grid-template-columns:1.35fr 1fr}}@media(max-width:800px){.sidebar{display:none}.app-main{margin-left:0;padding:0 18px 35px}.topbar{height:auto;min-height:76px;flex-wrap:wrap;padding:15px 0;gap:12px}.topnav{max-width:100%}.hero-grid{grid-template-columns:1fr}.app-header h1{font-size:28px}.overview{grid-template-columns:1fr 1fr 1fr;gap:10px}.metric{padding:16px 12px}.metric strong{font-size:16px}.metric small{font-size:10px}.metric p{font-size:11px}.box{padding:20px}.capacity-hero{min-height:230px}.connection-card{min-height:160px}.connection-card .row{flex-wrap:nowrap}.connection-card #connect{width:auto;margin:0}.connection-card .connection-info{margin-top:10px}.trays{grid-template-columns:1fr}.tray-card{padding:20px}.tray-scene{max-width:310px}.tray-heading h3{font-size:18px}.tray-count{font-size:14px}.tray-footnote{font-size:12px}.slot-number,.slot-state{font-size:12px}.app-header{align-items:flex-start}.app-header p{font-size:13px}#design-stop{font-size:12px;padding:9px}.tray-instructions{font-size:13px}.sort-actions button{flex-grow:1}}@media(max-width:440px){.grid{grid-template-columns:1fr}.overview{grid-template-columns:1fr}.metric{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}.metric small{grid-column:1;font-size:11px;margin:0}.metric strong{grid-column:2;grid-row:1/3;align-self:center;font-size:17px;text-align:right}.metric p{grid-column:1;margin:0}.capacity-number{font-size:55px}.hero-bottom{flex-wrap:wrap}.app-header{flex-wrap:wrap}.connection-card .row{flex-wrap:wrap}.connection-card #connect{width:100%}.card small{min-height:0}.tray-details>summary{font-size:19px}.section-tag{font-size:10px}#trays-dashboard{padding:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Hover feedback: the light follows the pointer; control positions stay fixed. */
+.hover-surface{position:relative;isolation:isolate;transition:border-color .25s ease,box-shadow .25s ease,translate .25s ease}
+.hover-light{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;background:radial-gradient(220px circle at var(--hover-x,50%) var(--hover-y,50%),#487bb927,transparent 75%);transition:opacity .25s ease}
+.hover-surface>:not(.hover-light){position:relative;z-index:1}
+.capacity-hero .hover-light{background:radial-gradient(310px circle at var(--hover-x,50%) var(--hover-y,50%),#b7d8ff40,transparent 75%)}
+.hover-surface:focus-within{border-color:#9db2ce;box-shadow:0 0 0 3px #163b670c}
+.topnav a,.hero-bottom a,.sidebar nav a{transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease}
+.sidebar svg{transition:transform .25s ease}
+.route-node{transition:border-color .22s ease,box-shadow .22s ease,translate .22s ease}
+.capacity-hero:after{transition:transform .65s ease}
+.slot-button svg{transition:transform .25s cubic-bezier(.2,.7,.2,1),filter .25s ease}
+.slot-button .slot-target{transition:fill .22s ease,stroke .22s ease}
+.slot-button:hover:not(:disabled),.slot-button[aria-expanded=true]{transform:none!important}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .hover-surface.pointer-over .hover-light{opacity:1}
+ .hover-surface.pointer-over{border-color:#9db2ce;box-shadow:0 12px 28px #163b6714}
+ .metric.pointer-over{translate:0 -4px}
+ .capacity-hero.pointer-over{box-shadow:0 16px 32px #163b6733}
+ .capacity-hero.pointer-over:after{transform:translate(-12px,8px) scale(1.04)}
+ .card.pointer-over,.connection-card.pointer-over,.tray-card.pointer-over{box-shadow:0 6px 22px #163b6717}
+ button:not(.slot-button):not(#slot-menu-close){position:relative;isolation:isolate;overflow:hidden}
+ button:not(.slot-button):not(#slot-menu-close):before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 20%,#ffffff24 48%,transparent 75%);transform:translateX(-120%);transition:transform .5s ease}
+ button:not(.slot-button):not(#slot-menu-close):hover:not(:disabled):before{transform:translateX(120%)}
+ button:not(.slot-button):not(#slot-menu-close):hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 15px #163b6727}
+ button:not(.slot-button):not(#slot-menu-close):active:not(:disabled){transform:translateY(0)}
+ #stop:hover,#design-stop:hover,#sort-stop:hover{transform:none}
+ .hero-bottom a:hover{transform:translateY(-2px);box-shadow:0 6px 16px #00000020}
+ .sidebar nav a:hover svg{transform:scale(1.12) rotate(-4deg)}
+ .topnav a:hover{box-shadow:0 3px 8px #163b671a}
+ .route-node:hover{translate:0 -2px;border-color:#8da9ce;box-shadow:0 4px 12px #163b6710}
+ .slot-button:hover svg,.slot-button[aria-expanded=true] svg{transform:translateY(-5px);filter:drop-shadow(0 5px 4px #163b6726)}
+ .slot-button[data-status=free]:hover .slot-target,.slot-button[data-status=free][aria-expanded=true] .slot-target{fill:#edf4ff;stroke:#6288b8;stroke-width:1.5}
+}
+@media(prefers-reduced-motion:reduce){
+ .hover-light{display:none}
+ button:hover:not(:disabled),.hero-bottom a:hover,.sidebar nav a:hover svg{transform:none!important}
+}
+
+/* Appearance switch, available on both desktop and small screens. */
+.top-actions{display:flex;align-items:center;gap:18px;margin-left:auto;flex-shrink:0}
+#theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:5px 0 5px 7px;border:0;background:transparent;color:#4f5f74;box-shadow:none;transform:none!important;font-size:13px;flex-shrink:0}
+#theme-toggle:before{display:none}
+#theme-label{width:45px;text-align:left}
+.theme-track{display:block;position:relative;width:54px;height:30px;border-radius:20px;background:#d7e1ef;box-shadow:inset 0 0 0 1px #b9c9df;transition:background .22s ease}
+.theme-knob{display:grid;place-items:center;position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;color:#163b67;box-shadow:0 2px 5px #152d5026;transition:transform .22s ease}
+.theme-knob svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme-knob .theme-moon{display:none}
+#theme-toggle:hover .theme-track{box-shadow:inset 0 0 0 1px #7999bf,0 0 0 3px #4876b112}
+@media(max-width:800px){.topbar>.topnav{order:3;flex-basis:100%;width:100%}.top-actions{gap:10px}}
+
+/* Dark palette keeps the red, blue and green tray identities. */
+:root[data-theme=dark]{color-scheme:dark;background:#0b1220;color:#e7edf7;--border:#2b3b52;--muted:#a8b6c9;--accent:#244d7c}
+:root[data-theme=dark] body{background:#0b1220;color:#e7edf7}
+:root[data-theme=dark] .sidebar{background:#101a28;border-color:#2b3b52}
+:root[data-theme=dark] .box,:root[data-theme=dark] .card,:root[data-theme=dark] .metric{background:#141f30;border-color:#2b3b52;box-shadow:0 3px 12px #00000012}
+:root[data-theme=dark] .topnav{background:#141f30;border-color:#2b3b52}
+:root[data-theme=dark] .topnav a,:root[data-theme=dark] .sidebar nav a{color:#b8c6d7}
+:root[data-theme=dark] .topnav a:hover,:root[data-theme=dark] .topnav a.active,:root[data-theme=dark] .sidebar nav a:hover,:root[data-theme=dark] .sidebar nav a.active{background:#25476e;color:#f2f7ff}
+:root[data-theme=dark] p,:root[data-theme=dark] small{color:#abb9cb}
+:root[data-theme=dark] .app-header p,:root[data-theme=dark] .connection-title,:root[data-theme=dark] .connection-card .connection-info,:root[data-theme=dark] .metric small,:root[data-theme=dark] .metric p,:root[data-theme=dark] .local-pill,:root[data-theme=dark] .eyebrow,:root[data-theme=dark] .sidebar footer,:root[data-theme=dark] .tray-instructions,:root[data-theme=dark] .tray-legend,:root[data-theme=dark] .tray-count,:root[data-theme=dark] .tray-footnote,:root[data-theme=dark] .app-main>p,:root[data-theme=dark] #motion-bar #keyboard{color:#aabbd0}
+:root[data-theme=dark] a,:root[data-theme=dark] .card output,:root[data-theme=dark] #program-status{color:#a6ccff}
+:root[data-theme=dark] .brand{color:#fff}
+:root[data-theme=dark] .hero-bottom a{color:#163b67}
+:root[data-theme=dark] button{background:#244d7c;border-color:#386492;color:#f1f6ff}
+:root[data-theme=dark] button:hover:not(:disabled){background:#2f5b8c;border-color:#6c96c5}
+:root[data-theme=dark] button.stop,:root[data-theme=dark] #sort-stop,:root[data-theme=dark] #design-stop{background:#1c2e46;border-color:#466282;color:#c7ddf8}
+:root[data-theme=dark] #sort-safe,:root[data-theme=dark] #sort-pick,:root[data-theme=dark] #save-home,:root[data-theme=dark] #import,:root[data-theme=dark] #export,:root[data-theme=dark] #add-home,:root[data-theme=dark] #sort-import,:root[data-theme=dark] #sort-export,:root[data-theme=dark] #sort-cal button,:root[data-theme=dark] #slot-occupy,:root[data-theme=dark] #slot-teach{background:#1c2b40;color:#d4e0ef;border-color:#3a4c65}
+:root[data-theme=dark] #sort-safe:hover:not(:disabled),:root[data-theme=dark] #sort-pick:hover:not(:disabled),:root[data-theme=dark] #save-home:hover:not(:disabled),:root[data-theme=dark] #sort-cal button:hover:not(:disabled){background:#263d5c}
+:root[data-theme=dark] input{accent-color:#8db9f2}
+:root[data-theme=dark] input:not([type=range]):not([type=file]),:root[data-theme=dark] select,:root[data-theme=dark] #route-name{background-color:#101b2c;border-color:#3d506c;color:#e6ecf5}
+:root[data-theme=dark] select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23b6c7dc' stroke-width='1.5'/%3E%3C/svg%3E")}
+:root[data-theme=dark] kbd{background:#21324a;color:#c3d4eb;border-color:#4a5f7a}
+:root[data-theme=dark] #sort-sensor{background:#101c2e;color:#c8d9ee;border-color:#354c6a}
+:root[data-theme=dark] #error{color:#ffb3a8}
+:root[data-theme=dark] .point,:root[data-theme=dark] .route-node{background:#111d2f;border-color:#334964}
+:root[data-theme=dark] .point.current,:root[data-theme=dark] .route-node.active{background:#1b3656;border-color:#6b9edc}
+:root[data-theme=dark] .route-node small{color:#afc2db}
+:root[data-theme=dark] .route-arrow{color:#96bdec}
+:root[data-theme=dark] .sync-note{border-color:#6d9dd8}
+:root[data-theme=dark] summary{color:#dce6f5}
+:root[data-theme=dark] .section-tag{background:#21334d;color:#bbcee7}
+:root[data-theme=dark] .tray-card{background:linear-gradient(180deg,#172335,#121e30);border-color:#2e425e}
+:root[data-theme=dark] .sort-actions{border-color:#2b3b52}
+:root[data-theme=dark] .tray-platform [fill="#cfd3db"]{fill:#172131}
+:root[data-theme=dark] .tray-platform [fill="#eef0f4"]{fill:#29384d}
+:root[data-theme=dark] .tray-platform [fill="#e2e6ed"]{fill:#243247}
+:root[data-theme=dark] .tray-platform [stroke="#c8cdd6"],:root[data-theme=dark] .tray-platform [stroke="#b6becb"]{stroke:#40536e}
+:root[data-theme=dark] .tray-platform [stroke="#f9fafc"]{stroke:#53647a}
+:root[data-theme=dark] .tray-platform [fill="#a8b1bf"]{fill:#8193a9}
+:root[data-theme=dark] .slot-hole{fill:#192738;stroke:#52657f}
+:root[data-theme=dark] .slot-button svg>path[stroke="#b4bdca"]{stroke:#43566f}
+:root[data-theme=dark] .slot-target{fill:#263950}
+:root[data-theme=dark] .slot-button[data-status=free]:hover .slot-target,:root[data-theme=dark] .slot-button[data-status=free][aria-expanded=true] .slot-target{fill:#345779;stroke:#85b5f0}
+:root[data-theme=dark] .slot-button[data-status=reserved] .slot-target{fill:#493e28;stroke:#d4a454}
+:root[data-theme=dark] .slot-number,:root[data-theme=dark] .slot-state{color:#b1bfd2}
+:root[data-theme=dark] .slot-button[data-status=occupied] .slot-state{color:var(--piece-light)}
+:root[data-theme=dark] .slot-button[data-status=reserved] .slot-state{color:#f0c783}
+:root[data-theme=dark] .slot-popover{background:#172438;border-color:#405570;box-shadow:0 20px 60px #00000060}
+:root[data-theme=dark] #slot-menu-close{background:#293b55;color:#d0def1}
+:root[data-theme=dark] #slot-route-list{color:#b5c7de}
+:root[data-theme=dark] #slot-menu-lock{color:#efc784}
+:root[data-theme=dark] .hover-surface.pointer-over,:root[data-theme=dark] .hover-surface:focus-within{border-color:#648ab8;box-shadow:0 8px 24px #00000030}
+:root[data-theme=dark] .hover-light{background:radial-gradient(220px circle at var(--hover-x,50%) var(--hover-y,50%),#6397de26,transparent 75%)}
+:root[data-theme=dark] .capacity-hero .hover-light{background:radial-gradient(310px circle at var(--hover-x,50%) var(--hover-y,50%),#b7d8ff40,transparent 75%)}
+:root[data-theme=dark] :is(button,input,select,a,summary):focus-visible{outline-color:#9ec8ff}
+:root[data-theme=dark] #theme-toggle{background:transparent;color:#d3e2f5;border:0;box-shadow:none}
+:root[data-theme=dark] .theme-track{background:#365d91;box-shadow:inset 0 0 0 1px #668dbf}
+:root[data-theme=dark] .theme-knob{transform:translateX(24px)}
+:root[data-theme=dark] .theme-sun{display:none}
+:root[data-theme=dark] .theme-moon{display:block}
+
+/* Live classified color from the same readings used by the sorter. */
+.color-metric{display:block;--reading-color:#e8edf4;--reading-border:#c9d3e0}
+.color-reading{display:flex;align-items:center;gap:16px;margin-top:10px}
+.color-preview{display:grid;place-items:center;position:relative;width:66px;height:66px;flex-shrink:0;border-radius:15px;border:1px dashed var(--reading-border);background-color:var(--reading-color);background-image:linear-gradient(145deg,#ffffff1a,transparent);color:#687c96;font-size:25px;font-weight:500;transition:background-color .25s ease,border-color .25s ease}
+.color-copy{min-width:0}
+.color-metric strong{font-size:22px;text-align:left;overflow-wrap:anywhere}
+.color-metric #color-reading-status{font-size:12px;line-height:1.5;margin:6px 0 0}
+.color-metric[data-kind=red]{--reading-color:#d64e55;--reading-border:#bb3941}
+.color-metric[data-kind=blue]{--reading-color:#3b70ce;--reading-border:#2c59aa}
+.color-metric[data-kind=green]{--reading-color:#248967;--reading-border:#176d50}
+.color-metric:is([data-kind=red],[data-kind=blue],[data-kind=green]) .color-preview{border-style:solid;box-shadow:inset 0 0 0 4px #ffffff12}
+:root[data-theme=dark] .color-metric:not([data-kind=red]):not([data-kind=blue]):not([data-kind=green]){--reading-color:#24354d;--reading-border:#506683}
+:root[data-theme=dark] .color-preview{color:#c4d5ec}
+@media(max-width:800px){.color-reading{flex-direction:column;align-items:flex-start;gap:10px}.color-preview{width:48px;height:48px;border-radius:12px}.color-metric strong{font-size:17px}}
+@media(max-width:440px){.color-metric{display:block}.color-reading{flex-direction:row;align-items:center;gap:14px}.color-preview{width:58px;height:58px}.color-metric strong{font-size:20px}}
+
+</style>
+<h1>Pico · Rotas sincronizadas</h1>
+<p>Ensine os destinos com os sliders ou teclado. Execute a rota com os servos se movendo juntos.</p>
+<section class="box"><div class="row"><span id="status" role="status">Desconectado</span><button id="connect">Conectar ao Pico</button></div><p id="error" role="alert"></p></section>
+<fieldset id="controls" disabled><div class="grid">
+  <section class="card" id="card0"><div class="row"><h2>Servo 1</h2><output id="v0">—</output></div><small>Canal 0 · <kbd>A</kbd> diminui / <kbd>D</kbd> aumenta</small><input id="s0" aria-label="Servo 1" type="range" min="0" max="180" value="90"></section>
+  <section class="card" id="card1"><div class="row"><h2>Servo 2</h2><output id="v1">—</output></div><small>Canal 1 · <kbd>S</kbd> diminui / <kbd>W</kbd> aumenta</small><input id="s1" aria-label="Servo 2" type="range" min="0" max="180" value="90"></section>
+  <section class="card" id="card2"><div class="row"><h2>Servo 3</h2><output id="v2">—</output></div><small>Canal 2 · <kbd>←</kbd> diminui / <kbd>→</kbd> aumenta</small><input id="s2" aria-label="Servo 3" type="range" min="0" max="180" value="90"></section>
+  <section class="card" id="card3"><div class="row"><h2>Servo 4</h2><output id="v3">—</output></div><small>Canal 3 · <kbd>↓</kbd> diminui / <kbd>↑</kbd> aumenta</small><input id="s3" aria-label="Servo 4" type="range" min="0" max="180" value="90"></section>
+</div></fieldset>
+<section class="box" id="motion-bar"><div class="row"><button id="home" disabled>Ir para Home</button><button id="stop" class="stop" disabled>Parar · Esc</button></div><p>Home do painel: <strong id="home-values"></strong></p><button id="save-home" disabled>Salvar posição atual como Home</button><small>A Home fica neste navegador. Ao ligar o Pico, a posição inicial continua 80°, 90°, 180° e 37°.</small><span id="keyboard">Teclado disponível após conectar.</span></section>
+<section class="box"><h2>Minha rota</h2>
+<p><strong>1.</strong> Posicione o braço. <strong>2.</strong> Salve o destino. <strong>3.</strong> Repita e execute a rota. Ao concluir, o braço retorna automaticamente à Home salva.</p>
+<label for="route-name">Nome da rota</label><input id="route-name" type="text" maxlength="60" value="Minha rota">
+<div id="route-preview" aria-label="Ordem dos destinos"></div><p id="route-summary"></p>
+<p class="sync-note">Em cada trecho, os eixos recebem seus destinos juntos e compartilham o mesmo tempo de movimento. Cada servo mantém seu destino independente.</p>
+<div class="row speed-row"><label for="speed">Velocidade</label><select id="speed"><option value="1">1×</option><option value="1.5" selected>1,5×</option><option value="2">2×</option><option value="2.5">2,5×</option><option value="3">3×</option><option value="3.5">3,5×</option><option value="4">4×</option><option value="4.5">4,5×</option><option value="5">5×</option></select><small>De 1× até 5×. Em 5×, 3 segundos viram 0,6 s. Vale para Home, rotas e teclado; as pausas ficam iguais. A velocidade física depende dos servos e da carga.</small></div><div class="row timings"><label>Tempo a 1× (s) <input id="duration" type="number" min="0.2" max="60" step="0.1" value="3"></label><label>Pausa no ponto (s) <input id="pause" type="number" min="0" max="60" step="0.1" value="0.5"></label></div>
+<div class="row toolbar"><button id="save-point" disabled>Salvar destino atual</button><button id="play" disabled>Executar rota</button></div>
+<div class="row"><button id="add-home">Adicionar Home à rota</button><small>Adiciona um destino sem mover o braço.</small></div>
+<p id="program-status" role="status" aria-live="polite">Posicione o braço e salve seu primeiro destino.</p><p id="empty">Nenhum destino salvo.</p><ol id="points"></ol>
+<div class="row"><button id="export">Exportar rota</button><button id="import">Importar rota / pontos antigos</button><input id="file" type="file" accept=".json,application/json" hidden></div><p id="storage">A rota fica neste navegador. Exporte um backup para guardá-la. Importar acrescenta os destinos ao final.</p></section>
+<p>Os quatro servos são independentes. O servo 2 usa compensação para o DS3240MG de 270°. Um toque altera 1°. Segurar muda o destino a 20°/s multiplicados pela velocidade selecionada, até 100°/s em 5×. O sentido físico depende da montagem.</p>
+<p>O movimento entre pontos ocorre nos ângulos das juntas: a ventosa não segue necessariamente uma linha reta. Parar/Esc ou sair da janela interrompe a sequência. O Pico também interrompe a rampa após 1,5 s sem comunicação. Os servos mantêm o último ângulo comandado; isso não é uma parada de emergência física.</p>
+<p>Ao iniciar o Pico, ele recebe a Home do print: 80°, 90°, 180° e 37°. Use fonte externa no V+ do PCA9685 e GND comum. Para a ventosa, confira o guia de ligação e teste os relés antes da coleta automática.</p>
+<p><a href="COMECE_AQUI.txt" target="_blank">Instruções de gravação e ligação</a> · Abra este painel no Edge ou Chrome do PC.</p>
+<script>
+"use strict";
+class PicoUSB {
+  constructor(port, onLost) {
+    this.port = port; this.onLost = onLost; this.counter = 0;
+    this.waiter = null; this.closing = false; this.opened = false;
+  }
+  async open() {
+    await this.port.open({baudRate:115200});
+    this.opened = true;
+    await this.port.setSignals({dataTerminalReady:true});
+    this.writer = this.port.writable.getWriter();
+    this.reader = this.port.readable.getReader();
+    this.readTask = this.readLoop();
+  }
+  request(command, timeout = 3500) {
+    if (this.closing || !this.writer) return Promise.reject(new Error("USB desconectado."));
+    if (this.waiter) return Promise.reject(new Error("Aguardando o comando anterior."));
+    const id = ++this.counter;
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        if (this.waiter?.id !== id) return;
+        this.waiter = null;
+        reject(new Error("O Pico não respondeu. Confira a porta, o cabo e o programa gravado."));
+      }, timeout);
+      this.waiter = {id, resolve, reject, timer};
+      this.writer.write(new TextEncoder().encode(`${id} ${command}\n`)).catch(error => {
+        if (this.waiter?.id === id) this.rejectPending(error);
+      });
+    });
+  }
+  rejectPending(error) {
+    const w = this.waiter;
+    if (!w) return;
+    this.waiter = null; clearTimeout(w.timer); w.reject(error);
+  }
+  receive(line) {
+    let reply;
+    try { reply = JSON.parse(line); } catch { return; }
+    if (reply.device !== "DUM-E-PTP" || reply.protocol !== 1 || !this.waiter || reply.id !== this.waiter.id) return;
+    const w = this.waiter;
+    this.waiter = null; clearTimeout(w.timer);
+    if (reply.ok === true) w.resolve(reply);
+    else w.reject(new Error(reply.error || "O Pico recusou o comando."));
+  }
+  async readLoop() {
+    let buffer = "";
+    let problem = new Error("Conexão USB encerrada. Reconecte o Pico.");
+    const decoder = new TextDecoder();
+    try {
+      while (!this.closing) {
+        const {value, done} = await this.reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, {stream:true});
+        let newline;
+        while ((newline = buffer.indexOf("\n")) >= 0) {
+          this.receive(buffer.slice(0, newline).trim());
+          buffer = buffer.slice(newline + 1);
+        }
+        if (buffer.length > 8192) throw new Error("Resposta USB inválida. Confira o programa gravado.");
+      }
+    } catch (error) { problem = error; }
+    finally {
+      this.reader.releaseLock();
+      if (!this.closing) {
+        this.rejectPending(problem);
+        queueMicrotask(() => this.onLost(problem));
+      }
+    }
+  }
+  async close() {
+    if (this.closing) return;
+    this.closing = true;
+    this.rejectPending(new Error("Conexão encerrada."));
+    if (this.reader) { try { await this.reader.cancel(); } catch {} }
+    if (this.readTask) await this.readTask;
+    if (this.writer) {
+      try { await this.writer.abort(); } catch {}
+      this.writer.releaseLock();
+    }
+    if (this.opened) { try { await this.port.close(); } catch {} }
+  }
+}
+
+
+const $=id=>document.getElementById(id);
+let HOME=[80,90,180,37];
+const axes=[0,1,2,3];
+const validSpeed=n=>Number.isFinite(n)&&n>=1&&n<=5&&Number.isInteger(n*2);
+const keys={KeyA:[0,-1],KeyD:[0,1],KeyS:[1,-1],KeyW:[1,1],ArrowLeft:[2,-1],ArrowRight:[2,1],ArrowDown:[3,-1],ArrowUp:[3,1]};
+const held=new Set(),pending=new Map();
+const STORAGE='dum-e-routes-v2-4servos';
+const HOME_STORAGE='dum-e-panel-home-4servos';
+let link=null,state=null,busy=false,connecting=false,lastReply=0;
+let running=false,capturing=false,stopWanted=false,epoch=0,activePoint=-1;
+let points=[],routeName='Minha rota',speed=1.5,keyFraction=0;
+const effectiveTime=(ms,factor=speed)=>Math.max(200,Math.round(ms/factor));
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+function note(text){$('program-status').textContent=text;}
+function manual(){return !!link&&!!state?.pronto&&!state.moving&&!connecting&&!running&&!stopWanted&&!capturing&&document.body.dataset.sensorBusy!=='true';}
+function idle(){return manual()&&!busy&&!pending.size&&!held.size;}
+function vacuumIdle(){return !!link&&!!state?.vacuum&&!connecting&&!running&&!stopWanted&&!capturing&&!state.moving&&!busy&&!pending.size&&!held.size&&document.body.dataset.sensorBusy!=='true';}
+function enabled(){
+  if($('sort-once')){
+    const auto=document.body.dataset.sortAuto==='true',sorting=document.body.dataset.sortWorking==='true';
+    $('sort-once').disabled=auto||sorting||!idle();
+    $('sort-auto').disabled=!auto&&(sorting||!idle());
+    for(const id of ['sort-safe','sort-pick'])$(id).disabled=auto||sorting||!idle();
+  }
+  if($('vac-grab'))for(const id of ['vac-grab','vac-release','vac-off'])$(id).disabled=!vacuumIdle();
+  if($('vac-lock')){
+    const reason=!link?'Conecte o Pico pelo botão Conectar ao Pico.':connecting||!state?'Aguardando a conexão e a primeira resposta do Pico.':!state.vacuum?'O firmware conectado não informa a ventosa. Grave DUM_E_4_SERVOS_DS3240_CANAL1.uf2.':running?'Uma rota está em execução. Use Parar para voltar ao controle manual.':stopWanted?'Aguardando confirmação da parada.':state.moving?'Aguarde o movimento terminar ou clique em Parar.':capturing?'Aguardando a gravação da posição.':held.size||pending.size?'Solte as teclas e aguarde os comandos dos servos terminarem.':'';
+    $('vac-lock').textContent=reason||'Ventosa disponível. Durante consultas USB, os botões podem ficar bloqueados brevemente.';
+  }
+
+  $('keyboard').textContent=!link||connecting?'Teclado disponível após conectar.':manual()?'Teclado ativo para ensinar posições.':'Controle manual bloqueado durante movimento ou consulta.';
+  $('controls').disabled=!manual();
+  for(const id of ['home','save-point'])$(id).disabled=!idle();
+  $('play').disabled=!idle()||!points.length;
+  $('stop').disabled=!link||connecting;
+  $('connect').disabled=connecting;
+  $('connect').textContent=link&&!connecting?'Desconectar':'Conectar ao Pico';
+  $('import').disabled=running||capturing||stopWanted;
+  $('export').disabled=!points.length;
+  $('duration').disabled=running||capturing;
+  $('pause').disabled=running||capturing;
+  $('speed').disabled=running||capturing||stopWanted;
+  $('save-home').disabled=!idle();
+  $('route-name').disabled=running||capturing||stopWanted;
+  $('add-home').disabled=running||capturing||stopWanted||points.length>=200;
+  document.querySelectorAll('[data-edit]').forEach(el=>el.disabled=running||capturing||stopWanted);
+  document.querySelectorAll('[data-go]').forEach(el=>el.disabled=!idle());
+}
+function paint(i,a){$('s'+i).value=a;$('v'+i).textContent=`${a}°`;}
+function stopKeys(clear=false){held.clear();keyFraction=0;if(clear)pending.clear();axes.forEach(i=>$('card'+i).classList.remove('pressed'));enabled();}
+function checkAngles(a){return Array.isArray(a)&&a.length===4&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=180);}
+function normalizeAngles(a){
+  if(checkAngles(a))return a.slice();
+  if(Array.isArray(a)&&a.length===5&&a.every(x=>Number.isInteger(x)&&x>=0&&x<=180)&&a[1]+a[2]===180)return [a[0],a[1],a[3],a[4]];
+  throw Error('Posição inválida: use quatro servos ou um ponto antigo com o par espelhado válido.');
+}
+function show(reply){
+  if(typeof reply.pronto!=='boolean'||typeof reply.moving!=='boolean'||reply.servoCount!==4||!checkAngles(reply.ang)||!checkAngles(reply.home))throw Error('Este painel usa quatro servos independentes. Grave DUM_E_4_SERVOS_DS3240_CANAL1.uf2.');
+  for(const k of ['min','max'])if(!Array.isArray(reply[k])||reply[k].length!==4||!reply[k].every(x=>Number.isInteger(x)&&x>=0&&x<=180))throw Error('Limites inválidos.');
+  if(reply.min.some((x,i)=>x>reply.max[i]))throw Error('Limites incompatíveis com este painel.');
+  state=reply;lastReply=Date.now();if($('vac-status'))$('vac-status').textContent=!reply.vacuum?'Atualize o firmware do Pico para usar a ventosa.':reply.vacuum.release?`Soltando (${(reply.vacuum.pulseMs||2000)/1000} s)`:reply.vacuum.motor?'Motor ligado / aspirando':'Motor e válvula desligados';
+  for(const i of axes){$('s'+i).min=reply.min[i];$('s'+i).max=reply.max[i];if(!pending.has(i)&&![...held].some(k=>keys[k][0]===i))paint(i,reply.ang[i]);}
+  $('status').textContent=reply.pronto?(reply.moving?'Pico conectado · movendo':'Pico conectado'):'Pico conectado · conferir PCA9685/configuração';
+  $('error').textContent=reply.pronto?'':'PCA9685 indisponível: servos e rotas bloqueados; a ventosa pode ser controlada separadamente. Confira VCC, GND, SDA em GP0 e SCL em GP1.';
+  $('keyboard').textContent=manual()?'Teclado ativo para ensinar posições.':'Controle manual bloqueado durante movimento.';
+  enabled();
+}
+async function disconnect(reason=''){
+  const old=link;epoch++;link=null;state=null;running=false;capturing=false;stopWanted=false;activePoint=-1;busy=false;connecting=true;stopKeys(true);renderPoints();
+  $('status').textContent='Desconectado';$('error').textContent=reason;note('Execução encerrada. Reconectar não retoma a sequência.');
+  axes.forEach(i=>$('v'+i).textContent='—');
+  if(old)await old.close();connecting=false;enabled();
+}
+async function connect(){
+  if(link){await disconnect('Conexão encerrada. O Pico interrompe a rampa ao perder a conexão USB.');return;}
+  connecting=true;enabled();$('error').textContent='';$('status').textContent='Conectando…';let active;
+  try{
+    const port=await navigator.serial.requestPort();
+    active=new PicoUSB(port,error=>{if(link===active)void disconnect('Conexão perdida. '+error.message);});
+    link=active;await active.open();const reply=await active.request('STATE');
+    if(link===active){show(reply);if(reply.moving){stopWanted=true;note('Interrompendo movimento encontrado ao conectar.');}else if(reply.pronto){note(points.length?`Rota pronta: ${points.length} destinos. Clique em Executar rota quando quiser.`:'Posicione o braço e salve seu primeiro destino.');}}
+  }catch(error){if(!active||link===active)await disconnect(error.name==='NotFoundError'?'Seleção cancelada.':error.message+' Selecione Pico Serial. Se a porta estiver ocupada, feche outras abas ou programas que a utilizam.');}
+  finally{connecting=false;enabled();}
+}
+async function issue(command){
+  if(!link||busy||connecting)throw Error('Conexão ocupada ou indisponível.');
+  const active=link;busy=true;enabled();
+  try{const reply=await active.request(command);if(link!==active)throw Error('Conexão encerrada.');show(reply);return reply;}
+  catch(error){if(link===active)await disconnect('Comando sem confirmação. '+error.message);throw error;}
+  finally{if(link===active){busy=false;enabled();}}
+}
+function target(i,a){if(!manual())return;a=Math.max(state.min[i],Math.min(state.max[i],a));paint(i,a);pending.set(i,a);enabled();}
+function requestStop(message='Interrompendo…'){
+  epoch++;stopKeys(true);capturing=false;activePoint=-1;
+  if(link&&!connecting){stopWanted=true;note(message);}else running=false;
+  renderPoints();enabled();
+}
+function editable(el){return el?.isContentEditable||el?.matches?.('textarea,select,input:not([type=range]):not([type=button])');}
+document.addEventListener('keydown',event=>{
+  if(event.code==='Escape'&&link){event.preventDefault();requestStop();return;}
+  if(event.defaultPrevented||!keys[event.code]||event.ctrlKey||event.altKey||event.metaKey||editable(event.target)||event.target.closest?.('#slot-popover,.slot-button')||!manual())return;
+  event.preventDefault();if(event.repeat||held.has(event.code))return;held.add(event.code);
+  const [i,d]=keys[event.code];if(![...held].some(k=>keys[k][0]===i&&keys[k][1]===-d))target(i,Number($('s'+i).value)+d);
+});
+document.addEventListener('keyup',event=>{if(keys[event.code]){held.delete(event.code);$('card'+keys[event.code][0]).classList.remove('pressed');enabled();}});
+function focusLost(){stopKeys(true);if(running||state?.moving)requestStop('Execução interrompida ao sair da janela/aba.');}
+window.addEventListener('blur',focusLost);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)focusLost();});
+setInterval(()=>{
+  if(!manual()||document.hidden)return;
+  const deltas=new Map();for(const code of held){const [i,d]=keys[code];deltas.set(i,(deltas.get(i)||0)+d);}
+  if(!held.size){keyFraction=0;return;}
+  keyFraction+=speed;const step=Math.floor(keyFraction);keyFraction-=step;
+  for(const i of axes){const d=deltas.get(i)||0;$('card'+i).classList.toggle('pressed',!!d);if(d){const before=Number($('s'+i).value),after=Math.max(state.min[i],Math.min(state.max[i],before+d*step));if(after!==before)target(i,after);}}
+},50);
+setInterval(()=>{
+  if(!link||!state||busy||connecting||capturing)return;
+  if(stopWanted){
+    void issue('STOP').then(()=>{stopWanted=false;running=false;activePoint=-1;renderPoints();note('Parado. Mantendo o último ângulo comandado.');enabled();}).catch(()=>{});
+  }else if(pending.size&&manual()){
+    const [i,a]=pending.entries().next().value;pending.delete(i);void issue(`SET ${i} ${a}`).catch(()=>{});
+  }else if(Date.now()-lastReply>200)void issue('STATE').catch(()=>{});
+},25);
+function timeValue(id,min,max){const value=Number($(id).value);if(!Number.isFinite(value)||value<min||value>max)throw Error(`Tempo inválido: use ${min} a ${max} segundos.`);return Math.round(value*1000);}
+function validatePoints(list){
+  if(!Array.isArray(list)||list.length>200)throw Error('Use uma lista de até 200 pontos.');
+  return list.map((p,i)=>{
+    if(p)p={...p,angles:normalizeAngles(p.angles)};
+    if(!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>60||!checkAngles(p.angles)||!Number.isInteger(p.duration)||p.duration<200||p.duration>60000||!Number.isInteger(p.pause)||p.pause<0||p.pause>60000)throw Error(`Ponto ${i+1} inválido.`);
+    if(p.vacuum!==undefined&&!['keep','grab','release','off'].includes(p.vacuum))throw Error('Ação de ventosa inválida.');if(p.pulseMs!==undefined&&(!Number.isInteger(p.pulseMs)||p.pulseMs<100||p.pulseMs>5000))throw Error('Pulso deve estar entre 0,1 e 5 segundos.');return {name:p.name.trim(),angles:p.angles.slice(),duration:p.duration,pause:p.pause,vacuum:p.vacuum||'keep',pulseMs:p.pulseMs??500};
+  });
+}
+function payload(){return {type:'DUM-E-PTP',version:2,servoCount:4,routeName,home:HOME,points};}
+function decode(text){const data=JSON.parse(text);if(data.type!=='DUM-E-PTP'||![1,2].includes(data.version)||!checkAngles(normalizeAngles(data.home))||(data.routeName!==undefined&&(typeof data.routeName!=='string'||data.routeName.length>60)))throw Error('Arquivo de rota incompatível.');return {points:validatePoints(data.points),routeName:data.routeName?.trim()||'Minha rota'};}
+function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(payload()));$('storage').textContent='Rota salva neste navegador. Exporte um backup para guardar ou trocar de PC.';}catch{$('storage').textContent='Não foi possível salvar neste navegador. Use Exportar antes de fechar.';}}
+function renderRoute(){
+  const ribbon=$('route-preview');ribbon.replaceChildren();
+  const start=document.createElement('span');start.className='route-node';start.textContent='Posição atual';ribbon.append(start);
+  points.forEach((p,i)=>{
+    const arrow=document.createElement('span');arrow.className='route-arrow';arrow.textContent='→';arrow.setAttribute('aria-hidden','true');
+    const node=document.createElement('span');node.className='route-node'+(i===activePoint?' active':'');
+    const name=document.createElement('strong');name.textContent=`${i+1}. ${p.name}`;
+    const time=document.createElement('small');time.textContent=`${(effectiveTime(p.duration)/1000).toLocaleString('pt-BR')} s + pausa ${(p.pause/1000).toLocaleString('pt-BR')} s`;
+    node.append(name,time);ribbon.append(arrow,node);
+  });
+  let totalMs=points.reduce((sum,p)=>sum+effectiveTime(p.duration)+p.pause,0);
+  if(points.length&&!points.at(-1).angles.every((a,i)=>a===HOME[i])){
+    const arrow=document.createElement('span');arrow.className='route-arrow';arrow.textContent='→';
+    const node=document.createElement('span');node.className='route-node';node.textContent='Home (retorno automático)';ribbon.append(arrow,node);
+    try{totalMs+=effectiveTime(timeValue('duration',.2,60));}catch{}
+  }
+  const seconds=totalMs/1000;
+  $('route-summary').textContent=`${points.length} destinos · tempo programado: ${seconds.toLocaleString('pt-BR')} s (aproximado).`;
+}
+function renderPoints(){
+  renderRoute();
+  $('points').replaceChildren();$('empty').hidden=points.length>0;
+  points.forEach((point,index)=>{
+    const row=document.createElement('li');row.className='point'+(index===activePoint?' current':'');
+    const title=document.createElement('input');title.type='text';title.maxLength=60;title.value=point.name;title.dataset.edit='';title.setAttribute('aria-label',`Nome do ponto ${index+1}`);
+    title.addEventListener('change',()=>{point.name=title.value.trim()||`Destino ${index+1}`;title.value=point.name;persist();renderRoute();});
+    const angles=document.createElement('p');angles.textContent=`${index+1}. ${point.angles.map(a=>a+'°').join(' · ')}`;
+    row.append(title,angles);
+    const vac=document.createElement('select');vac.dataset.edit='';for(const [v,t] of [['keep','Ventosa: manter'],['grab','Ventosa: pegar'],['release','Ventosa: soltar'],['off','Ventosa: desligar']])vac.add(new Option(t,v));vac.value=point.vacuum||'keep';vac.onchange=()=>{point.vacuum=vac.value;persist();};row.append(vac);
+    const pulseLabel=document.createElement('label');pulseLabel.textContent=' Pulso para soltar (s) ';const pulseInput=document.createElement('input');pulseInput.type='number';pulseInput.min=.1;pulseInput.max=5;pulseInput.step=.1;pulseInput.value=(point.pulseMs??500)/1000;pulseInput.dataset.edit='';pulseInput.onchange=()=>{const ms=Math.round(Number(pulseInput.value)*1000);if(!Number.isFinite(ms)||ms<100||ms>5000){pulseInput.value=(point.pulseMs??500)/1000;return;}point.pulseMs=ms;persist();};pulseLabel.append(pulseInput);row.append(pulseLabel);
+    const actions=document.createElement('div');actions.className='row';
+    for(const [field,label,min] of [['duration','Tempo a 1× (s)',.2],['pause','Pausa (s)',0]]){
+      const wrap=document.createElement('label');wrap.textContent=label+' ';
+      const input=document.createElement('input');input.type='number';input.min=min;input.max=60;input.step=.1;input.value=point[field]/1000;input.dataset.edit='';input.setAttribute('aria-label',`${label}, ponto ${index+1}`);
+      input.addEventListener('change',()=>{const val=Number(input.value);if(!Number.isFinite(val)||val<min||val>60){input.value=point[field]/1000;note('Tempo fora da faixa permitida.');return;}point[field]=Math.round(val*1000);persist();renderRoute();});wrap.append(input);actions.append(wrap);
+    }
+    function button(label,fn,go=false){const b=document.createElement('button');b.textContent=label;b.dataset[go?'go':'edit']='';b.addEventListener('click',fn);actions.append(b);}
+    button('Ir',()=>void run([point],`Indo para ${point.name}`,index),true);
+    button('Atualizar posição',()=>void capture(index),true);
+    button('↑',()=>{if(index>0){[points[index-1],points[index]]=[points[index],points[index-1]];persist();renderPoints();}});
+    button('↓',()=>{if(index<points.length-1){[points[index+1],points[index]]=[points[index],points[index+1]];persist();renderPoints();}});
+    button('Excluir',()=>{points.splice(index,1);persist();renderPoints();});row.append(actions);$('points').append(row);
+  });enabled();
+}
+async function capture(index=-1){
+  if(!idle())return;if(index<0&&points.length>=200){note('Limite de 200 destinos atingido.');return;}
+  const original=index>=0?points[index]:null;
+  if(index>=0&&!original)return;
+  let duration,pause;try{duration=original?.duration??timeValue('duration',.2,60);pause=original?.pause??timeValue('pause',0,60);}catch(e){note(e.message);return;}
+  capturing=true;enabled();const token=epoch;
+  try{
+    const reply=await issue('STATE');
+    if(token!==epoch||reply.moving||!reply.pronto)return;
+    if(original){
+      if(points[index]!==original)return;
+      points[index]={...original,angles:reply.ang.slice()};
+      note(`Posição de ${original.name} atualizada. Nome, tempo e ordem mantidos.`);
+    }else{
+      points.push({name:`Destino ${points.length+1}`,angles:reply.ang.slice(),duration,pause,pulseMs:chosenPulse()});
+      note(`Destino ${points.length} salvo. Mova o braço e salve o próximo, ou execute a rota.`);
+    }
+    persist();renderPoints();
+  }catch(e){note(e.message);}finally{capturing=false;enabled();}
+}
+function checkRun(token){if(token!==epoch||!link||!state?.pronto||stopWanted||document.hidden)throw Error('Execução interrompida.');}
+async function waitForIdle(token){while(busy){checkRun(token);await delay(20);}checkRun(token);}
+async function run(list,label='Executando rota',singleIndex=-1,home=false,onPoint=null,returnHome=false){
+  if(!idle())return;
+  let sequence;
+  try{sequence=validatePoints(list);if(returnHome&&sequence.length&&!sequence.at(-1).angles.every((a,i)=>a===HOME[i])){sequence.push(...validatePoints([{name:'Home',angles:HOME.slice(),duration:timeValue('duration',.2,60),pause:0,vacuum:'keep'}]));}for(const p of sequence)if(p.vacuum==='release')vacCommand(2,p.pulseMs);if(sequence.some(p=>p.vacuum!=='keep')&&!state.vacuum)throw Error('Atualize o firmware do Pico para executar ações da ventosa.');for(const p of sequence)if(p.angles.some((a,i)=>a<state.min[i]||a>state.max[i]))throw Error(`${p.name}: posição fora dos limites do Pico.`);}
+  catch(e){note(e.message);return;}
+  if(!sequence.length)return;
+  sequence=sequence.map(p=>({...p,duration:effectiveTime(p.duration)}));
+  const token=++epoch;running=true;stopKeys(true);enabled();
+  try{
+    for(let index=0;index<sequence.length;index++){
+      checkRun(token);const p=sequence[index];activePoint=home||(returnHome&&index>=list.length)?-1:(singleIndex>=0?singleIndex:index);renderPoints();note(`${label} — ${p.name} (${index+1}/${sequence.length})`);
+      await waitForIdle(token);
+      await issue(`MOVE ${axes.map(i=>p.angles[i]).join(' ')} ${p.duration}`);
+      checkRun(token);
+      while(state.moving){await delay(30);checkRun(token);}
+      if(state.reason||state.ang.some((a,i)=>a!==p.angles[i]))throw Error('Movimento interrompido no Pico. A sequência não continuará.');
+      if(p.vacuum!=='keep'){
+        await waitForIdle(token);await issue(vacCommand(({grab:1,release:2,off:0}[p.vacuum]),p.pulseMs));checkRun(token);
+        if(p.vacuum==='release'){while(state.vacuum?.release){await delay(30);checkRun(token);}}
+      }
+      if(onPoint&&index<list.length)onPoint(index);
+      const until=Date.now()+p.pause;
+      while(Date.now()<until){await delay(30);checkRun(token);}
+    }
+    note(home?'Home alcançada (posição comandada).':returnHome?'Rota concluída. Home alcançada (posição comandada).':'Destino alcançado (posição comandada).');return true;
+  }catch(error){if(token===epoch){note(error.message);if(link)requestStop(error.message);}}
+  finally{if(token===epoch){running=false;activePoint=-1;renderPoints();enabled();}}
+}
+for(const i of axes){$('s'+i).addEventListener('input',()=>target(i,Number($('s'+i).value)));$('s'+i).addEventListener('change',()=>target(i,Number($('s'+i).value)));}
+$('connect').addEventListener('click',()=>void connect());
+$('home').addEventListener('click',()=>{try{void run([{name:'Home',angles:HOME,duration:timeValue('duration',.2,60),pause:0}],'Indo para Home',-1,true);}catch(e){note(e.message);}});
+$('stop').addEventListener('click',()=>requestStop());
+$('save-point').addEventListener('click',()=>void capture());
+$('play').addEventListener('click',()=>void run(points,`Executando ${routeName}`,-1,false,null,true));
+$('duration').addEventListener('change',renderRoute);
+$('speed').addEventListener('change',()=>{
+  const chosen=Number($('speed').value);if(!validSpeed(chosen))return;
+  speed=chosen;stopKeys(true);renderRoute();
+  try{localStorage.setItem('dum-e-route-speed',String(speed));}catch{}
+  note(`Velocidade ${speed.toLocaleString('pt-BR')}×. As pausas continuam iguais; o tempo mínimo por trecho é 0,2 s.`);
+});
+$('save-home').addEventListener('click',async()=>{
+  if(!idle())return;capturing=true;enabled();const token=epoch;
+  try{
+    const reply=await issue('STATE');if(token!==epoch||reply.moving||!reply.pronto)return;
+    localStorage.setItem(HOME_STORAGE,JSON.stringify(reply.ang));
+    HOME=reply.ang.slice();$('home-values').textContent=HOME.join('° · ')+'°';renderRoute();
+    note('Home do painel salva. O braço não foi movido; a Home de partida do Pico permanece igual.');
+  }catch(e){note('Não foi possível salvar a Home: '+e.message);}finally{capturing=false;enabled();}
+});
+$('route-name').addEventListener('change',()=>{routeName=$('route-name').value.trim()||'Minha rota';$('route-name').value=routeName;persist();});
+$('add-home').addEventListener('click',()=>{
+  if(running||capturing||stopWanted||points.length>=200)return;
+  try{points.push({name:'Home',angles:HOME.slice(),duration:timeValue('duration',.2,60),pause:timeValue('pause',0,60)});persist();renderPoints();note('Home adicionada à rota. O braço não foi movido.');}catch(e){note(e.message);}
+});
+$('export').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='DUM-E-rota.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$('import').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async event=>{
+  const file=event.target.files[0];event.target.value='';if(!file)return;
+  try{if(file.size>250000)throw Error('Arquivo muito grande.');const imported=decode(await file.text());if(running||capturing||stopWanted)throw Error('Interrompa a execução antes de importar.');const wasEmpty=points.length===0;points=validatePoints([...points,...imported.points]);if(wasEmpty){routeName=imported.routeName;$('route-name').value=routeName;}persist();renderPoints();note(`${imported.points.length} destinos adicionados ao final da rota.`);}catch(e){note('Não foi possível importar: '+e.message);}
+});
+try{const saved=localStorage.getItem(STORAGE)||localStorage.getItem('dum-e-routes-v1');if(saved){const data=decode(saved);points=data.points;routeName=data.routeName;persist();}}catch{$('storage').textContent='Não foi possível recuperar a rota. Você pode importar um backup.';}
+$('route-name').value=routeName;
+try{const savedSpeed=Number(localStorage.getItem('dum-e-route-speed'));if(validSpeed(savedSpeed))speed=savedSpeed;}catch{}
+try{const raw=localStorage.getItem(HOME_STORAGE)||localStorage.getItem('dum-e-panel-home');if(raw){const savedHome=JSON.parse(raw);HOME=JSON.stringify(savedHome)==='[80,162,18,180,37]'?HOME:normalizeAngles(savedHome);localStorage.setItem(HOME_STORAGE,JSON.stringify(HOME));}}catch{}
+$('home-values').textContent=HOME.join('° · ')+'°';
+$('speed').value=String(speed);
+renderPoints();
+if(points.length)note(`${points.length} destinos recuperados. Conecte o Pico para executar.`);
+if(!('serial' in navigator)||!isSecureContext){$('connect').disabled=true;$('error').textContent='Abra este arquivo no Edge ou Chrome do PC.';}
+
+const vacBox=document.createElement('section');vacBox.className='box';vacBox.innerHTML='<h2>Ventosa</h2><p id="vac-status">Conecte o Pico com o firmware da ventosa.</p><p id="vac-lock" role="status">Conecte o Pico para liberar os botões.</p><label>Tempo do pulso (s) <input id="vac-pulse" type="number" min="0.1" max="5" step="0.1" value="2"></label><button id="vac-grab" disabled>Pegar</button> <button id="vac-release" disabled>Soltar</button> <button id="vac-off" disabled>Desligar motor e válvula</button><p>Soltar desliga o motor, espera 0,3 s e energiza a válvula pelo tempo escolhido (0,1 a 5 s). A velocidade dos servos não altera o pulso. Nas rotas, escolha a ação em cada destino: ela acontece ao chegar, antes da pausa. Parar ou perder USB mantém a aspiração; o pulso de soltar sempre termina no Pico.</p>';
+$('motion-bar').after(vacBox);
+for(const [id,cmd] of [['vac-grab',1],['vac-release',2],['vac-off',0]])$(id).onclick=()=>{if(vacuumIdle()){try{void issue(vacCommand(cmd,chosenPulse())).catch(e=>note(e.message));}catch(e){note(e.message);}}};
+
+function chosenPulse(){const ms=Math.round(Number($('vac-pulse').value)*1000);if(!Number.isFinite(ms)||ms<100||ms>5000)throw Error('Escolha um pulso entre 0,1 e 5 segundos.');return ms;}
+function vacCommand(cmd,ms=500){if(cmd!==2)return 'VAC '+cmd;if(!state?.vacuum?.pulseMax){if(ms!==500)throw Error('Grave o firmware de pulso ajustável no Pico. O firmware antigo aceita apenas 0,5 s.');return 'VAC 2';}return 'VAC 2 '+ms;}
+try{const ms=Number(localStorage.getItem('dum-e-vac-pulse'));if(Number.isInteger(ms)&&ms>=100&&ms<=5000)$('vac-pulse').value=ms/1000;}catch{}
+$('vac-pulse').onchange=()=>{try{localStorage.setItem('dum-e-vac-pulse',String(chosenPulse()));}catch(e){note(e.message);}};
+
+// Separacao por cores: sem CAD e sem gamepad. Movimento sempre pelo executor existente.
+(()=>{
+ const names={red:'Vermelho',blue:'Azul',green:'Verde'},COLORS=Object.keys(names),KEY='dum-e-sort-v3-caixas';
+ let model={version:3,cal:{},safe:null,pick:null,boxes:COLORS.map(color=>({color,count:0,capacity:10,pending:false,route:[]}))};
+ let auto=false,working=false,latched=false,canRearm=false,lastSeq=null,lastColor='',stable=0,seenAt=0,sample=null;
+ const section=document.createElement('section');section.className='box';section.innerHTML=`<h2>Separar peças por cor</h2><p>1. Calibre o sensor. 2. Ensine coleta e passagem. 3. Salve o caminho de cada caixa. 4. Teste uma peça no modo manual.</p><p id="sort-sensor">Aguardando TCS34725.</p><div id="sort-cal"></div><p id="sort-cal-status"></p><p id="sort-light"></p><button id="sort-safe">Salvar posição atual como passagem livre</button> <button id="sort-pick">Salvar posição atual como coleta</button><p id="sort-poses"></p><button id="sort-once">Detectar e separar uma peça</button> <button id="sort-auto">Ativar automático</button> <button id="sort-stop">Parar separação</button><p id="sort-status">Automático desligado. Nenhum movimento inicia ao abrir a página.</p><details open class="tray-details"><summary>Caixas de destino <span class="section-tag">3 caixas · 1 destino por cor</span></summary><p class="tray-instructions">Na seção Minha rota, ensine os destinos partindo da passagem livre até a caixa. O último ponto deve ser a posição de entrega. Inclua ao menos um ponto de aproximação antes dele. Aqui, clique em Salvar rota atual na caixa desejada. O retorno percorre esses pontos na ordem inversa, sem ações de ventosa.</p><div id="sort-slots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px"></div></details><p><button id="sort-export">Exportar configuração e ocupação</button> <button id="sort-import">Importar configuração</button><input id="sort-file" type="file" accept=".json" hidden></p><p>A contagem é um registro do programa, sem sensor nas caixas. Em caso de interrupção, confira a quantidade física e confirme a contagem.</p>`;
+ $('motion-bar').after(section);
+ 
+ const say=t=>$('sort-status').textContent=t;
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(model));}catch{say('Não foi possível salvar; exporte a configuração.');}};
+ function validRaw(v){return Array.isArray(v)&&v.length===4&&v.every(n=>Number.isInteger(n)&&n>=0&&n<=65535);}
+ function validate(m){
+  if(![1,2,3].includes(m?.version)||!m.cal)throw Error('Configuração incompatível.');
+  for(const k of ['empty',...COLORS])if(m.cal[k]&&!validRaw(m.cal[k]))throw Error('Calibração inválida.');
+  if(m.lightCal){if(typeof m.lightCal!=='object'||Array.isArray(m.lightCal))throw Error('Calibração do LED inválida.');for(const k of ['emptyOff','empty',...COLORS])if(m.lightCal[k]&&!validRaw(m.lightCal[k]))throw Error('Calibração do LED inválida.');}
+  for(const k of ['safe','pick'])if(m[k])m[k]=validatePoints([m[k]])[0];
+  if(m.version!==3){
+    if(!Array.isArray(m.slots)||m.slots.length!==12)throw Error('Configuração antiga inválida.');
+    m.boxes=COLORS.map(color=>{const old=m.slots.filter(s=>s.color===color);if(old.length!==4||old.some(s=>!['free','occupied','reserved'].includes(s.status)))throw Error('Configuração antiga inválida.');
+      return {color,count:old.filter(s=>s.status==='occupied').length,capacity:10,pending:old.some(s=>s.status==='reserved'||s.status==='occupied'),route:[]};});
+    delete m.slots;
+  }
+  if(!Array.isArray(m.boxes)||m.boxes.length!==3)throw Error('São necessárias três caixas.');
+  m.boxes=m.boxes.map((b,i)=>{
+    if(b.color!==COLORS[i]||!Number.isInteger(b.capacity)||b.capacity<1||b.capacity>9999||!Number.isInteger(b.count)||b.count<0||b.count>9999||typeof b.pending!=='boolean')throw Error('Dados da caixa inválidos.');
+    return {color:b.color,count:b.count,capacity:b.capacity,pending:b.pending,route:validatePoints(b.route)};
+  });
+  m.version=3;return m;
+ }
+ try{const s=localStorage.getItem(KEY)||localStorage.getItem('dum-e-sort-v2-4servos')||localStorage.getItem('dum-e-sort-v1');if(s){const old=JSON.parse(s);const migrated=old.version!==3;model=validate(old);save();if(migrated)say('Calibrações recuperadas. Confira as contagens e ensine os três destinos novos.');}}catch{say('Configuração salva inválida. Ensine novamente ou importe um backup.');}
+ // Illumination calibration is separate from legacy, always-lit references.
+ let lightBusy=false,configuredLink=null;
+ const hasLight=()=>typeof state?.color?.led==='boolean';
+ const activeCal=()=>hasLight()?(model.lightCal||{}):model.cal;
+ const lightReady=()=>!hasLight()||(!lightBusy&&configuredLink===link&&state.color.ledMode===1&&state.color.led&&!state.color.settling);
+ function enoughLight(raw){return validRaw(raw)&&raw[0]>=10&&raw[1]+raw[2]+raw[3]>=30;}
+ async function lightCommand(command,token,connection){
+   while(busy){if(epoch!==token||link!==connection||document.hidden)throw Error('Calibração interrompida.');await delay(20);}
+   if(epoch!==token||link!==connection||document.hidden)throw Error('Calibração interrompida.');
+   return issue(command);
+ }
+ async function syncLight(){
+   if(lightBusy||running||capturing||busy||connecting||!link||!hasLight()||document.hidden)return;
+   lightBusy=true;document.body.dataset.sensorBusy='true';capturing=true;enabled();const connection=link,token=epoch;
+   try{
+     await lightCommand('LIGHT 1',token,connection);
+     configuredLink=connection;
+   }catch(e){say(e.message);}finally{capturing=false;lightBusy=false;document.body.dataset.sensorBusy='false';enabled();}
+ }
+ async function collectLight(on,token,connection){
+   await lightCommand('LIGHT '+(on?1:0),token,connection);
+   let seq=state.color.seq;const readings=[],until=Date.now()+5000;
+   while(readings.length<5&&Date.now()<until){
+     await delay(170);const reply=await lightCommand('STATE',token,connection),c=reply.color;
+     if(!c?.ok||c.settling||c.led!==on||c.seq===seq)continue;
+     seq=c.seq;if(!validRaw(c.raw)||c.raw.some(v=>v>=42000))throw Error('Leitura saturada ou inválida. Ajuste a iluminação e calibre novamente.');
+     readings.push(c.raw.slice());
+   }
+   if(readings.length<5)throw Error('Sensor sem leituras suficientes para calibrar.');
+   const mean=[0,1,2,3].map(i=>Math.round(readings.reduce((sum,r)=>sum+r[i],0)/readings.length));
+   if(readings.some(r=>distance(r,mean)>.06))throw Error('A leitura variou durante a calibração. Retire a mão, mantenha a peça parada e tente novamente.');
+   return mean;
+ }
+ async function calibrateColor(key){
+   if(working||running||auto||lightBusy||capturing||busy||!link)return;
+   if(!hasLight()){
+     if(!sample||Date.now()-seenAt>1200){say('Sensor sem leitura recente.');return;}
+     if(sample.some(v=>v>=42000)){say('Leitura saturada: ajuste iluminação/distância antes de calibrar.');return;}
+     model.cal[key]=sample.slice();save();render();say('Referência salva. Grave o novo UF2 para controlar o LED pelo GP8.');return;
+   }
+   const connection=link,token=epoch;lightBusy=true;document.body.dataset.sensorBusy='true';capturing=true;configuredLink=null;enabled();
+   try{
+     say('Calibrando '+(key==='empty'?'vazio':names[key])+' com LED aceso. Aguarde.');
+     const lit=await collectLight(true,token,connection);
+     if(key==='empty'&&!enoughLight(lit))throw Error('Pouca luz mesmo com LED aceso. Confira o fio LED em GP8 e a alimentação.');
+     model.lightCal=model.lightCal||{};model.lightCal[key]=lit;
+     save();render();say('Referência salva com média de 5 leituras. '+(ready()?'Calibração concluída.':'Calibre o vazio e as três cores para separar peças.'));
+   }catch(e){say(e.message);}
+   finally{
+     if(link===connection&&!connecting&&epoch===token&&state?.color?.ledMode===1&&state.color.led)configuredLink=connection;
+     capturing=false;lightBusy=false;document.body.dataset.sensorBusy='false';lastSeq=null;stable=0;enabled();
+     if(!document.hidden)void syncLight();
+   }
+ }
+ function updateLightUI(){
+   const c=state?.color;
+   $('sort-light').textContent=!link?'LED do sensor: conecte o Pico.':!hasLight()?'Firmware sem controle do LED: mantenha a iluminação do sensor constante.':lightBusy?'LED: calibração/configuração em andamento.':c.ledMode!==1||!c.led?'LED: preparando iluminação contínua.':c.settling?'LED: aguardando a iluminação estabilizar.':'LED aceso continuamente · leitura de cor ativa.';
+   for(const b of $('sort-cal').querySelectorAll('button'))b.disabled=working||running||auto||lightBusy||capturing||busy||!link;
+ }
+
+ function ready(){const cal=activeCal();return ['empty',...COLORS].every(k=>validRaw(cal[k]));}
+ // RGB normalizado + luminosidade relativa. Vazio participa da classificacao.
+ function distance(a,b){const sa=Math.max(1,a[1]+a[2]+a[3]),sb=Math.max(1,b[1]+b[2]+b[3]);return Math.hypot(...[1,2,3].map(i=>a[i]/sa-b[i]/sb),.22*Math.log((a[0]+1)/(b[0]+1)));}
+ function classify(raw){if(!ready()||!validRaw(raw)||raw.some(v=>v>=42000))return 'unknown';const ranked=['empty',...COLORS].map(k=>({k,d:distance(raw,activeCal()[k])})).sort((a,b)=>a.d-b.d);return ranked[0].d<.16&&ranked[1].d-ranked[0].d>.04?ranked[0].k:'unknown';}
+ for(const key of ['empty',...COLORS]){const b=document.createElement('button');b.textContent='Calibrar '+(key==='empty'?'local vazio':names[key]);b.onclick=()=>void calibrateColor(key);$('sort-cal').append(b);}
+ async function teach(key){if(auto||working||!idle())return;capturing=true;enabled();const token=epoch;try{const r=await issue('STATE');if(token!==epoch||r.moving||!r.pronto)return;model[key]={name:key==='safe'?'Passagem livre':'Coleta',angles:r.ang.slice(),duration:timeValue('duration',.2,60),pause:timeValue('pause',0,60),vacuum:'keep',pulseMs:chosenPulse()};save();render();}catch(e){say(e.message);}finally{capturing=false;enabled();}}
+ $('sort-safe').onclick=()=>teach('safe');$('sort-pick').onclick=()=>teach('pick');
+ const boxCards=[];
+ const locked=()=>working||running||auto||lightBusy;
+ function boxStatus(b){return b.pending?'Conferir contagem':b.count>=b.capacity?'Cheia':'Disponível';}
+ function updateBox(i,action){
+   if(locked())return;
+   const b=model.boxes[i],ui=boxCards[i];
+   try{
+     if(action==='teach'){
+       if(points.length<2)throw Error('Ensine uma aproximação e o ponto de entrega em Minhas rotas.');
+       b.route=validatePoints(points).map(p=>({...p,vacuum:'keep'}));
+       say('Caminho da caixa '+names[b.color]+' salvo. Último ponto = depósito.');
+     }else if(action==='capacity'){
+       const v=ui.capacity.valueAsNumber;
+       if(!Number.isInteger(v)||v<1||v>9999)throw Error('Capacidade deve estar entre 1 e 9999.');
+       b.capacity=v;
+     }else{
+       const v=action==='reset'?0:ui.count.valueAsNumber;
+       if(!Number.isInteger(v)||v<0||v>9999)throw Error('Contagem deve estar entre 0 e 9999.');
+       if(action==='reset'&&!confirm('Confirme que a caixa foi esvaziada fisicamente.'))return;
+       b.count=v;b.pending=false;
+       say('Contagem da caixa '+names[b.color]+' confirmada: '+v+' peça(s).');
+     }
+     save();render();
+   }catch(e){say(e.message);render();}
+ }
+ function makeTrays(){
+   const holder=$('sort-slots');holder.removeAttribute('style');holder.className='trays';holder.replaceChildren();
+   COLORS.forEach((color,i)=>{
+     const card=document.createElement('article');card.className='tray-card box-destination '+color;card.dataset.color=color;
+     card.innerHTML=`<div class="tray-heading"><h3><span class="color-swatch"></span>${names[color]}</h3><span class="tray-count"></span></div>
+       <svg class="box-art" viewBox="0 0 200 106" aria-hidden="true"><path d="M15 20L185 20L168 94H32Z" fill="currentColor" opacity=".13"/><path d="M15 20L185 20L168 94H32Z M15 20L45 44H155L185 20 M45 44L55 79H145L155 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><g class="box-pieces" fill="currentColor"><rect x="61" y="53" width="25" height="23" rx="3"/><rect x="88" y="44" width="25" height="32" rx="3"/><rect x="115" y="58" width="25" height="18" rx="3"/></g></svg>
+       <div class="box-meter"><div></div></div><p class="box-state" role="status"></p>
+       <div class="box-fields"><label>Peças na caixa<input class="box-count-input" type="number" min="0" max="9999" step="1"></label><label>Capacidade<input class="box-capacity-input" type="number" min="1" max="9999" step="1"></label></div>
+       <div class="box-actions"><button type="button" data-action="count">Confirmar contagem</button><button type="button" data-action="reset">Esvaziar caixa</button><button type="button" data-action="teach">Salvar rota atual nesta caixa</button></div>
+       <details><summary class="box-route-status">Caminho não ensinado</summary><ol class="box-route-list"></ol></details>`;
+     holder.append(card);
+     const q=x=>card.querySelector(x),count=q('.box-count-input'),capacity=q('.box-capacity-input');
+     boxCards.push({card,count,capacity,route:q('.box-route-list'),buttons:[...card.querySelectorAll('button')]});
+     capacity.addEventListener('change',()=>updateBox(i,'capacity'));
+     for(const b of card.querySelectorAll('button'))b.onclick=()=>updateBox(i,b.dataset.action);
+     card.addEventListener('focusin',()=>stopKeys(true));
+   });
+ }
+ makeTrays();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ function render(){
+ document.body.dataset.sortAuto=String(auto);document.body.dataset.sortWorking=String(working);enabled();
+ $('sort-cal-status').textContent='Calibrado: '+(['empty',...COLORS].filter(k=>activeCal()[k]).map(k=>k==='empty'?'vazio':names[k]).join(', ')||'nenhuma referência');
+ $('sort-poses').textContent='Passagem: '+(model.safe?model.safe.angles.join(' / '):'não ensinada')+' · Coleta: '+(model.pick?model.pick.angles.join(' / '):'não ensinada');
+ model.boxes.forEach((b,i)=>{
+   const ui=boxCards[i],card=ui.card,q=x=>card.querySelector(x),lock=locked();
+   card.dataset.count=String(b.count);card.dataset.capacity=String(b.capacity);card.dataset.pending=String(b.pending);
+   card.dataset.status=b.pending?'reserved':b.count>=b.capacity?'full':'available';
+   q('.tray-count').textContent=b.count+' / '+b.capacity;
+   q('.box-state').textContent=boxStatus(b);
+   q('.box-meter>div').style.width=Math.min(100,100*b.count/b.capacity)+'%';
+   q('.box-pieces').style.opacity=b.count?'1':'0';
+   if(document.activeElement!==ui.count||lock)ui.count.value=b.count;
+   if(document.activeElement!==ui.capacity||lock)ui.capacity.value=b.capacity;
+   ui.count.disabled=ui.capacity.disabled=lock;ui.buttons.forEach(x=>x.disabled=lock);
+   q('.box-route-status').textContent=b.route.length>=2?'Caminho salvo · '+b.route.length+' pontos':'Caminho não ensinado';
+   const sig=JSON.stringify(b.route);if(ui.route.dataset.signature!==sig){ui.route.dataset.signature=sig;ui.route.replaceChildren();for(const p of b.route){const li=document.createElement('li');li.textContent=p.name+' · '+p.angles.join('° / ')+'°';ui.route.append(li);}}
+ });
+
+
+ window.dispatchEvent(new CustomEvent('dum-e-slots',{detail:{occupied:model.boxes.reduce((n,b)=>n+b.count,0),reserved:model.boxes.filter(b=>b.pending).length,free:model.boxes.reduce((n,b)=>n+Math.max(0,b.capacity-b.count),0)}}));
+ }
+
+ function stop(){auto=false;$('sort-auto').textContent='Ativar automático';if(working){latched=true;canRearm=false;requestStop('Separação interrompida. Confira a caixa e a contagem.');}render();}
+ $('sort-stop').onclick=()=>{stop();say('Separação parada. Confira a peça e as caixas antes de reiniciar.');};
+ $('stop').addEventListener('click',()=>{auto=false;latched=true;$('sort-auto').textContent='Ativar automático';render();});
+ window.addEventListener('blur',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+ function preflight(){if(!idle())throw Error('Conecte o Pico e aguarde o braço parar.');if(!state?.color?.ok)throw Error('Sensor ausente ou firmware antigo.');if(!state?.vacuum?.pulseMax)throw Error('Atualize o firmware para usar a ventosa.');if(lightBusy||!lightReady())throw Error('Aguarde a iluminação contínua do sensor estabilizar.');if(!ready())throw Error('Calibre vazio e as três cores com o LED aceso.');if(model.boxes.some(b=>b.pending))throw Error('Confira e confirme a contagem da caixa sinalizada antes de continuar.');if(!model.safe||!model.pick)throw Error('Ensine passagem livre e coleta.');}
+ async function sort(){if(working)return;let slot,color;try{preflight();if(Date.now()-seenAt>1200||stable<3||!COLORS.includes(lastColor))throw Error('Aguarde uma cor reconhecida e estável; leitura desconhecida não inicia movimento.');if(latched)throw Error('Aguarde o sensor reconhecer o local vazio antes de colocar outra peça.');color=lastColor;slot=model.boxes.find(b=>b.color===color);if(slot.count>=slot.capacity)throw Error('Caixa '+names[color]+' cheia ('+slot.count+'/'+slot.capacity+'). Esvazie ou ajuste a capacidade antes de continuar.');if(slot.route.length<2)throw Error('Ensine o caminho da caixa '+names[color]+'.');}catch(e){stop();say(e.message);return;}
+ const plain=p=>({...structuredClone(p),vacuum:'keep'}),safe=plain(model.safe),pickup={...plain(model.pick),vacuum:'grab',pause:Math.max(800,model.pick.pause)};
+ const dest=slot.route.map(plain);dest[dest.length-1].vacuum='release';
+ const sequence=[safe,pickup,safe,...dest,...dest.slice(0,-1).reverse().map(plain),safe];
+ // Registra ciclo pendente antes de mover; se interrompido antes da soltura, exige conferência.
+ slot.pending=true;save();working=true;latched=true;canRearm=false;render();
+ say('Peça '+names[color]+' detectada. Levando à caixa correspondente.');
+ try{const success=await run(sequence,'Separando '+names[color],-1,false,index=>{
+   // Só aceitar um novo vazio depois de retirar a peça e voltar à passagem.
+   if(index===2){canRearm=true;lastSeq=null;stable=0;}
+   // O executor chama este ponto após concluir o pulso de soltar.
+    if(index===2+dest.length){slot.count++;slot.pending=false;save();render();say('Caixa '+names[color]+': '+slot.count+'/'+slot.capacity+' peças. Retornando pela passagem até Home.');}
+ },true);if(!success){stop();say('Ciclo interrompido. Confira a peça e a contagem da caixa '+names[color]+'.');}else{
+
+   say('Peça '+names[color]+' enviada à caixa. '+slot.count+'/'+slot.capacity+' peças. Home alcançada. '+(slot.count>=slot.capacity?'Caixa cheia. ':'')+(auto?(latched?'Aguardando local vazio e uma nova peça.':'Aguardando a próxima peça.'):'Ciclo concluído.'));
+ }}finally{working=false;canRearm=false;lastSeq=null;stable=0;render();}
+ }
+ $('sort-once').onclick=()=>{if(!auto)void sort();};
+ $('sort-auto').onclick=()=>{if(auto){stop();say('Automático desligado.');return;}try{preflight();auto=true;lastSeq=null;stable=0;$('sort-auto').textContent='Desativar automático';say(latched?'Automático ativo: aguardando local vazio antes da próxima peça.':'Automático ativo: uma cor estável inicia a entrega na caixa da cor.');render();}catch(e){say(e.message);}};
+ let lockState='';
+ let colorPreviewSignature='';
+ function publishColor(kind,count=0){
+   const detail={kind,stable:Math.min(3,count),led:state?.color?.led??null};
+   const signature=JSON.stringify(detail);if(signature===colorPreviewSignature)return;colorPreviewSignature=signature;
+   window.dispatchEvent(new CustomEvent('dum-e-color',{detail}));
+ }
+ setInterval(()=>{
+ updateLightUI();
+ if(hasLight()&&!lightBusy&&!running&&!capturing&&(configuredLink!==link||state.color.ledMode!==1||!state.color.led))void syncLight();
+ const nextLock=JSON.stringify([working,running,auto,hasLight(),lightBusy]);if(lockState!==nextLock){lockState=nextLock;render();}
+ const c=state?.color;if(c?.settling){sample=null;stable=0;lastSeq=null;$('sort-sensor').textContent='Aguardando iluminação estabilizar.';publishColor(lightBusy?'calibrating':'settling');return;}if(!link||!c?.ok||Date.now()-lastReply>1200){sample=null;stable=0;$('sort-sensor').textContent='TCS34725 indisponível. Conecte sensor e firmware novo.';publishColor('offline');if(auto)stop();return;}
+ if(lightBusy){stable=0;publishColor('calibrating');return;}
+ if(c.seq===lastSeq){if(Date.now()-seenAt>1200)publishColor('stale');return;}lastSeq=c.seq;seenAt=Date.now();sample=c.raw;
+ const detected=hasLight()&&!lightReady()?'unknown':classify(sample);stable=detected===lastColor?Math.min(3,stable+1):1;lastColor=detected;
+ publishColor(!ready()?'unconfigured':stable>=3?detected:'confirming',stable);
+ $('sort-sensor').textContent='Leitura: '+(stable<3?'Confirmando leitura':detected==='empty'?'Local vazio':names[detected]||'Desconhecida / calibrar')+' · C/R/G/B: '+sample.join(' / ')+' · '+Math.min(stable,3)+'/3 amostras estáveis';
+ // Memorizar o vazio durante a entrega: a próxima peça pode chegar no retorno.
+ // A cor seguinte só inicia um ciclo depois de o executor terminar o atual.
+ if(stable>=3&&detected==='empty'&&(!working||canRearm))latched=false;
+ if(working)return;
+ if(auto&&stable>=3&&!latched&&COLORS.includes(detected)&&idle())void sort();
+ },100);
+ $('sort-export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(model,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='DUM-E-separacao.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+ $('sort-import').onclick=()=>{if(!working&&!running&&!auto&&!lightBusy)$('sort-file').click();};$('sort-file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||working||running||auto||lightBusy)return;try{if(f.size>2000000)throw Error('Arquivo muito grande.');const m=validate(JSON.parse(await f.text()));if(working||running||auto||lightBusy)return;model=m;save();render();say('Configuração importada. Confira a contagem física das caixas e os destinos ensinados.');}catch(err){say(err.message);}};
+ render();
+})();
+
+(()=>{
+ const main=document.createElement('main');main.className='app-main';main.id='overview';const oldTitle=document.querySelector('h1');oldTitle?.nextElementSibling?.remove();oldTitle?.remove();
+ const children=Array.from(document.body.children);for(const child of children)if(!['SCRIPT','STYLE'].includes(child.tagName)&&child.id!=='slot-popover')main.append(child);document.body.append(main);
+ const icons={overview:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',trays:'<path d="M3 8h18v13H3zM3 8l4-5h10l4 5M12 8v13M3 14h18"/>',controls:'<path d="M5 4v16M12 4v16M19 4v16"/><circle cx="5" cy="9" r="2" fill="white"/><circle cx="12" cy="15" r="2" fill="white"/><circle cx="19" cy="7" r="2" fill="white"/>',sensor:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',vacuum:'<path d="M8 3h8v6l4 7H4l4-7zM7 20h10M12 16v4"/>',route:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M5 7v7a3 3 0 0 0 3 3h7a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h5"/>'};
+ const nav=[['overview','Visão geral','overview'],['trays-dashboard','Caixas','trays'],['controls','Articulações','controls'],['sort-dashboard','Calibração','sensor'],['vac-dashboard','Ventosa','vacuum'],['route-dashboard','Rotas','route']];
+ const side=document.createElement('aside');side.className='sidebar';side.innerHTML='<a class="brand" href="#overview" aria-label="DUM-E, início">D</a><nav aria-label="Navegação lateral">'+nav.map(([id,label,icon])=>'<a href="#'+id+'" title="'+label+'" aria-label="'+label+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[icon]+'</svg></a>').join('')+'</nav><footer>DUM-E · ROBOTICS</footer>';document.body.prepend(side);
+ const sorting=$('sort-status').closest('section');sorting.id='sort-dashboard';sorting.querySelector('h2').textContent='Sensor e posições de coleta';$('vac-status').closest('section').id='vac-dashboard';$('route-name').closest('section').id='route-dashboard';
+ const topbar=document.createElement('div');topbar.className='topbar';topbar.innerHTML='<div class="wordmark">DUM-E</div><nav class="topnav" aria-label="Navegação principal"><a href="#overview">Visão geral</a><a href="#trays-dashboard">Caixas</a><a href="#controls">Operar</a><a href="#route-dashboard">Rotas</a><a href="#sort-dashboard">Configurar</a></nav><span class="local-pill">USB local · Sem Wi-Fi</span>';
+ const topActions=document.createElement('div');topActions.className='top-actions';topActions.append(topbar.querySelector('.local-pill'));
+ const themeSwitch=document.createElement('button');themeSwitch.id='theme-toggle';themeSwitch.type='button';themeSwitch.setAttribute('role','switch');themeSwitch.setAttribute('aria-label','Modo escuro');
+ themeSwitch.innerHTML='<span class="theme-track" aria-hidden="true"><span class="theme-knob"><svg class="theme-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="theme-moon" viewBox="0 0 24 24"><path d="M20 14a8 8 0 0 1-10-10 8.5 8.5 0 1 0 10 10Z"/></svg></span></span><span id="theme-label" aria-hidden="true"></span>';
+ function setTheme(theme,save=false){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';themeSwitch.setAttribute('aria-checked',String(dark));themeSwitch.querySelector('#theme-label').textContent=dark?'Escuro':'Claro';themeSwitch.title=dark?'Mudar para modo claro':'Mudar para modo escuro';if(save)try{localStorage.setItem('dum-e-ui-theme',dark?'dark':'light');}catch{}}
+ setTheme(document.documentElement.dataset.theme);themeSwitch.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true));topActions.append(themeSwitch);topbar.append(topActions);
+ const header=document.createElement('header');header.className='app-header';header.innerHTML='<div><h1>Controle do braço</h1><p>Controle manual, rotas e separação por cor.</p></div><button id="design-stop">Parar movimento · Esc</button>';main.prepend(header);main.prepend(topbar);$('design-stop').onclick=()=>$('stop').click();
+ const connection=$('connect').closest('section');connection.classList.add('connection-card');const ct=document.createElement('h2');ct.className='connection-title';ct.textContent='Conexão do robô';connection.prepend(ct);const info=document.createElement('p');info.className='connection-info';info.textContent='Raspberry Pi Pico · RP2040\nConecte pelo USB para receber o estado do braço.';connection.append(info);
+ const hero=document.createElement('div');hero.className='hero-grid';hero.innerHTML='<article class="capacity-hero"><div class="hero-label"><span>Ocupação das caixas</span><span class="hero-tag">3 cores · 3 caixas</span></div><div class="capacity-number"><strong id="capacity-free">0</strong><span>peças disponíveis para receber</span></div><div class="capacity-track" role="meter" aria-label="Capacidade disponível" aria-valuemin="0" aria-valuemax="30" id="capacity-meter"><div class="capacity-fill" id="capacity-fill"></div></div><div class="capacity-meta"><span id="capacity-detail">Nenhuma peça registrada</span><span id="capacity-total">Capacidade: 30 peças</span></div><div class="hero-bottom"><a href="#trays-dashboard">Ver caixas</a><span id="hero-stage">Aguardando conexão</span></div></article>';hero.append(connection);header.after(hero);
+ const overview=document.createElement('div');overview.className='overview';overview.innerHTML='<article class="metric"><small>SENSOR DE COR</small><strong id="metric-color">Sem leitura</strong><p>TCS34725 · GP6 / GP7</p></article><article class="metric"><small>ROTA ENSINADA</small><strong id="metric-points">0 pontos</strong><p id="metric-speed">Velocidade selecionada</p></article><article class="metric"><small>VENTOSA</small><strong id="metric-vac">Sem leitura</strong><p id="metric-pulse">Motor e válvula</p></article>';hero.after(overview);
+ const colorCard=overview.firstElementChild;colorCard.classList.add('color-metric');colorCard.dataset.kind='offline';
+ colorCard.innerHTML='<small>COR ATUAL</small><div class="color-reading"><span id="color-preview" class="color-preview" aria-hidden="true"><span id="color-symbol">—</span></span><div class="color-copy"><strong id="metric-color" role="status" aria-live="polite">Sem leitura</strong><p id="color-reading-status">Conecte o Pico.</p></div></div>';
+ function showCurrentColor({kind,stable,led}){
+   const labels={red:'Vermelho',blue:'Azul',green:'Verde',empty:'Local vazio',unknown:'Não reconhecida',unconfigured:'Sem calibração',offline:'Sem leitura',stale:'Sem leitura recente',settling:'Aguardando LED',calibrating:'Calibrando',confirming:'Confirmando leitura'};
+   if(!Object.hasOwn(labels,kind))kind='unknown';
+   const recognized=['red','blue','green'].includes(kind);
+   colorCard.dataset.kind=kind;changed('metric-color',labels[kind]);
+   $('color-symbol').textContent=recognized?'':kind==='unknown'||kind==='unconfigured'?'?':kind==='settling'||kind==='calibrating'?'…':'—';
+   const status=recognized?(stable>=3?'Leitura estável · 3/3':'Confirmando · '+stable+'/3'):kind==='empty'?'Aguardando uma peça.':kind==='unknown'?'A leitura não corresponde às cores calibradas.':kind==='unconfigured'?'Calibre o vazio e as três cores.':kind==='confirming'?'Confirmando · '+stable+'/3 amostras.':kind==='settling'?'A iluminação está estabilizando.':kind==='calibrating'?'Coletando as referências do sensor.':kind==='stale'?'Aguardando novos dados do sensor.':'Conecte o Pico e confira o sensor.';
+   $('color-reading-status').textContent=status;
+ }
+ window.addEventListener('dum-e-color',event=>showCurrentColor(event.detail));
+ const trays=document.createElement('section');trays.className='box';trays.id='trays-dashboard';const details=sorting.querySelector('.tray-details');trays.append(details);const instructions=details.querySelector('.tray-instructions');instructions.textContent='Ensine uma aproximação e um ponto de entrega para cada caixa. Ajuste a capacidade e confirme a contagem física quando necessário.';
+ const legend=document.createElement('div');legend.className='tray-legend';legend.innerHTML='<span>Disponível</span><span>Cheia</span><span>Conferir contagem</span>';instructions.after(legend);
+ const operations=document.createElement('div');operations.className='sort-actions';for(const id of ['sort-once','sort-auto','sort-stop','sort-status'])operations.append($(id));trays.append(operations);const caveat=document.createElement('p');caveat.style.fontSize='12px';caveat.textContent='Contagem por comando de soltura concluído; não há sensor de confirmação física nas caixas.';trays.append(caveat);overview.after(trays);
+ const initialInstructions=sorting.querySelector('h2+p');if(initialInstructions)initialInstructions.textContent='Calibre o local vazio e as três cores. Depois ensine a coleta e uma posição de passagem livre para os caminhos.';
+ function changed(id,value){const el=$(id);if(el.textContent===value)return;el.textContent=value;el.classList.remove('metric-flash');void el.offsetWidth;el.classList.add('metric-flash');}
+ function capacity(){const boxes=[...document.querySelectorAll('.box-destination')];const total=boxes.reduce((n,b)=>n+Number(b.dataset.capacity),0),occupied=boxes.reduce((n,b)=>n+Number(b.dataset.count),0),free=boxes.reduce((n,b)=>n+Math.max(0,Number(b.dataset.capacity)-Number(b.dataset.count)),0),pending=boxes.filter(b=>b.dataset.pending==='true').length;changed('capacity-free',String(free));$('capacity-fill').style.width=(total?free/total*100:0)+'%';$('capacity-meter').setAttribute('aria-valuemax',String(total));$('capacity-meter').setAttribute('aria-valuenow',String(free));$('capacity-detail').textContent=occupied+' peças registradas · '+pending+' caixas a conferir';$('capacity-total').textContent='Capacidade: '+total+' peças';}
+ window.addEventListener('dum-e-slots',capacity);capacity();
+ function refresh(){if(document.hidden)return;changed('metric-points',points.length+' pontos');changed('metric-speed','Velocidade '+speed.toLocaleString('pt-BR')+'×');changed('metric-vac',!link||!state?.vacuum?'Sem leitura':state.vacuum.release?'Liberando':state.vacuum.motor?'Aspirando':'Desligada');changed('metric-pulse','Pulso escolhido: '+$('vac-pulse').value+' s');changed('hero-stage',!link?'Aguardando conexão':running?'Ciclo em andamento':$('sort-auto').textContent==='Desativar automático'?'Aguardando a próxima peça':!state?.pronto?'Confira o PCA9685':'Pronto para operar');$('design-stop').disabled=$('stop').disabled;}
+ const allNav=[...document.querySelectorAll('.sidebar nav a,.topnav a')];allNav.forEach(a=>a.addEventListener('click',()=>{allNav.forEach(n=>n.classList.toggle('active',n.hash===a.hash));}));allNav.filter(a=>a.hash==='#overview').forEach(a=>a.classList.add('active'));
+ // Pointer effects are decorative and never send commands to the Pico.
+ const hoverMedia=matchMedia('(hover: hover) and (pointer: fine)'),reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ let hoverCard=null,hoverFrame=0,mouseX=0,mouseY=0;
+ function clearHover(){if(hoverFrame)cancelAnimationFrame(hoverFrame);hoverFrame=0;if(hoverCard)hoverCard.classList.remove('pointer-over');hoverCard=null;}
+ function paintHover(){hoverFrame=0;if(!hoverCard)return;const r=hoverCard.getBoundingClientRect();hoverCard.style.setProperty('--hover-x',Math.round(mouseX-r.left)+'px');hoverCard.style.setProperty('--hover-y',Math.round(mouseY-r.top)+'px');}
+ function trackHover(event){if(event.pointerType!=='mouse'||!hoverMedia.matches||reduceMotion.matches||document.hidden)return;const card=event.currentTarget;if(hoverCard!==card){clearHover();hoverCard=card;card.classList.add('pointer-over');}mouseX=event.clientX;mouseY=event.clientY;if(!hoverFrame)hoverFrame=requestAnimationFrame(paintHover);}
+ document.querySelectorAll('.capacity-hero,.metric,.tray-card,.connection-card,.card').forEach(card=>{card.classList.add('hover-surface');const light=document.createElement('span');light.className='hover-light';light.setAttribute('aria-hidden','true');card.prepend(light);card.addEventListener('pointerenter',trackHover,{passive:true});card.addEventListener('pointermove',trackHover,{passive:true});card.addEventListener('pointerleave',()=>{if(hoverCard===card)clearHover();});});
+ hoverMedia.addEventListener('change',clearHover);reduceMotion.addEventListener('change',clearHover);window.addEventListener('blur',clearHover);window.addEventListener('resize',clearHover);window.addEventListener('scroll',clearHover,{passive:true,capture:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)clearHover();});
+ refresh();setInterval(refresh,500);
+})();
+
+</script>
+<style id="fx-style">
+/* ===== Camada visual de animações: não envia comandos ao Pico ===== */
+.fx-progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#4f8ef7,#42d6b0);z-index:90;pointer-events:none}
+body:before,body:after{content:'';position:fixed;z-index:-1;width:48vmax;height:48vmax;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#4f8ef71c,transparent 68%);top:-18vmax;right:-14vmax;animation:fx-drift 18s ease-in-out infinite alternate}
+body:after{background:radial-gradient(circle,#42d6b017,transparent 68%);top:auto;right:auto;bottom:-20vmax;left:-12vmax;animation-delay:-9s}
+@keyframes fx-drift{to{transform:translate(-7vmax,9vmax) scale(1.12)}}
+.fx-reveal{opacity:0;translate:0 26px}
+.fx-in{animation:fx-in .6s cubic-bezier(.2,.75,.2,1) backwards}
+@keyframes fx-in{from{opacity:0;translate:0 26px}}
+/* status */
+.fx-dot+#status{margin-right:auto}
+.fx-dot{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:-4px;background:#a2a8b5;position:relative}
+.fx-dot:after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:0}
+[data-link=on] .fx-dot{background:#22b583;color:#22b583}
+[data-link=moving] .fx-dot{background:#3b82f6;color:#3b82f6}
+[data-link=wait] .fx-dot,[data-link=warn] .fx-dot{background:#e5a23a;color:#e5a23a}
+[data-link=on] .fx-dot:after{animation:fx-ping 2s ease-out infinite}
+[data-link=moving] .fx-dot:after,[data-link=wait] .fx-dot:after{animation:fx-ping .8s ease-out infinite}
+@keyframes fx-ping{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(2.8)}}
+/* capacidade */
+.capacity-fill{position:relative;overflow:hidden;transition:width .8s cubic-bezier(.2,.8,.2,1)!important}
+.capacity-fill:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,#5b9dffaa,transparent);animation:fx-shine 2.2s linear infinite}
+@keyframes fx-shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.capacity-number strong{display:inline-block}
+.metric strong.metric-flash{animation:fx-pop .45s ease}
+.capacity-number strong.metric-flash{animation:fx-pop .55s ease}
+@keyframes fx-pop{0%{opacity:.2;transform:translateY(8px) scale(.94)}65%{transform:translateY(-2px) scale(1.04)}100%{opacity:1;transform:none}}
+/* sensor de cor */
+.color-metric:is([data-kind=red],[data-kind=blue],[data-kind=green]) .color-preview:after{content:'';position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--reading-color);animation:fx-wave 1.5s ease-out infinite}
+@keyframes fx-wave{to{transform:scale(1.4);opacity:0}}
+.color-metric:is([data-kind=calibrating],[data-kind=settling]) .color-preview{animation:fx-blink .9s ease-in-out infinite}
+@keyframes fx-blink{50%{opacity:.4}}
+/* caixas */
+.slot-button[data-status=occupied].fx-drop .slot-cube{animation:fx-drop .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes fx-drop{0%{opacity:0;transform:translateY(-55px)}60%{opacity:1;transform:translateY(3px)}80%{transform:translateY(-6px)}100%{transform:none}}
+/* medidores dos servos */
+.fx-gauge{display:block;width:100%;max-width:170px;margin:0 auto 4px}
+.fx-gauge path{fill:none;stroke-width:9;stroke-linecap:round}
+.fx-gauge .bg{stroke:#8496b02e}
+.fx-gauge .val{stroke:#3b82f6;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .18s linear,stroke .3s}
+.fx-gauge line{stroke:currentColor;stroke-width:2.5;stroke-linecap:round;transform-origin:60px 60px;transition:transform .18s linear}
+.fx-gauge circle{fill:currentColor}
+#controls:disabled .fx-gauge{opacity:.45}
+.card.pressed .fx-gauge .val{stroke:#22b583;filter:drop-shadow(0 0 4px #22b583)}
+.card{transition:border-color .25s,box-shadow .25s}
+.card.pressed{animation:fx-glow .8s ease-in-out infinite alternate}
+@keyframes fx-glow{to{box-shadow:0 0 0 5px #4f8ef72b}}
+kbd{display:inline-block;transition:transform .1s,background .1s}
+kbd.fx-key{transform:translateY(2px) scale(1.15);background:#3b82f6!important;color:#fff!important}
+/* braço ao vivo */
+#twin-dashboard{overflow:hidden}
+.fx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.fx-mode{font-size:11px;font-weight:700;letter-spacing:1px;padding:5px 11px;border-radius:20px;background:#8496b025}
+.fx-mode[data-mode=live]{background:#22b58325;color:#128a62}
+.fx-mode[data-mode=sim]{background:#e5a23a30;color:#a96a08;animation:fx-blink 1.2s infinite}
+.fx-twin{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px;margin:16px 0}
+.fx-stage{border-radius:14px;background-color:#0e1c33;background-image:linear-gradient(#6ea8ff14 1px,transparent 1px),linear-gradient(90deg,#6ea8ff14 1px,transparent 1px);background-size:24px 24px;color:#cfe0ff;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:8px}
+.fx-stage svg{display:block;width:100%;height:auto;max-height:390px}
+.fx-stage figcaption{text-align:center;font-size:12px;opacity:.75;padding:4px}
+.fx-twin figure{margin:0}
+.fx-seg{stroke-linecap:round;fill:none}
+.fx-joint{fill:#0e1c33;stroke:#7fd9ff;stroke-width:4}
+.fx-trail{fill:none;stroke:#42d6b0;stroke-width:2;stroke-linejoin:round;opacity:.5}
+.fx-suck{opacity:0;fill:none;stroke:#42d6b0;stroke-width:2}
+.fx-sucking .fx-suck{animation:fx-suck .9s ease-in infinite}
+.fx-suck:nth-of-type(2){animation-delay:.3s!important}.fx-suck:nth-of-type(3){animation-delay:.6s!important}
+@keyframes fx-suck{0%{opacity:0;r:26px}50%{opacity:.9}100%{opacity:0;r:7px}}
+.fx-radar{transform-origin:110px 110px;animation:fx-spin 5s linear infinite}
+@keyframes fx-spin{to{transform:rotate(360deg)}}
+.fx-readout{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px}
+.fx-readout div{border:1px solid var(--border);border-radius:10px;padding:8px}
+.fx-readout b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.fx-foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.fx-foot small{flex:1;min-width:220px}
+/* rotas */
+.fx-run{margin:12px 0 0;display:none}
+.fx-run.show{display:block;animation:fx-in .3s ease}
+.fx-run-track{height:9px;border-radius:9px;background:#8496b030;overflow:hidden}
+.fx-run-bar{height:100%;width:0;border-radius:9px;background:repeating-linear-gradient(45deg,#3b82f6 0 10px,#5ea0ff 10px 20px);background-size:28px 28px;animation:fx-stripes .7s linear infinite;transition:width .5s ease}
+@keyframes fx-stripes{to{background-position:28px 0}}
+.fx-run small{margin:5px 0 0}
+.route-arrow{display:inline-block;animation:fx-nudge 1.4s ease-in-out infinite}
+@keyframes fx-nudge{50%{transform:translateX(5px);opacity:.5}}
+.route-node.active{animation:fx-glow .7s ease-in-out infinite alternate}
+.point.current{animation:fx-glow .9s ease-in-out infinite alternate}
+.point.fx-new{animation:fx-in .45s ease}
+body.fx-running .brand{animation:fx-glow .6s ease-in-out infinite alternate}
+#stop:not(:disabled).fx-alert,#design-stop:not(:disabled).fx-alert{animation:fx-stop 1.1s ease-out infinite}
+@keyframes fx-stop{from{box-shadow:0 0 0 0 #ef535099}to{box-shadow:0 0 0 12px #ef535000}}
+/* ondas de clique e avisos */
+.fx-ripple{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;border:2px solid #4f8ef7;pointer-events:none;z-index:200;animation:fx-ripple .55s ease-out forwards}
+@keyframes fx-ripple{to{transform:scale(5);opacity:0}}
+.fx-toasts{position:fixed;right:18px;bottom:18px;display:grid;gap:10px;z-index:150;pointer-events:none;width:min(340px,calc(100vw - 36px))}
+.fx-toast{background:#14233b;color:#eef4ff;border-left:4px solid #3b82f6;border-radius:10px;padding:12px 15px;font-size:13px;box-shadow:0 10px 30px #0004;animation:fx-toast .35s ease;position:relative;overflow:hidden;transition:opacity .35s,translate .35s}
+.fx-toast.ok{border-color:#22b583}.fx-toast.bad{border-color:#ef6b5e}
+.fx-toast.out{opacity:0;translate:60px 0}
+@keyframes fx-toast{from{opacity:0;translate:60px 0}}
+.sidebar nav a.active{box-shadow:inset 3px 0 0 #3b82f6}
+#fx-toggle{min-height:36px;padding:6px 12px;font-size:12px;border-radius:20px;white-space:nowrap}
+:root[data-theme=dark] .fx-mode[data-mode=live]{color:#6ee7bd}
+:root[data-theme=dark] .fx-mode[data-mode=sim]{color:#ffcf7d}
+@media(max-width:800px){.fx-twin{grid-template-columns:1fr}.fx-readout{grid-template-columns:1fr 1fr}}
+/* Botão "Animações: desligadas" */
+html[data-motion=off] *,html[data-motion=off] *:before,html[data-motion=off] *:after{animation:none!important;transition:none!important}
+html[data-motion=off] .fx-reveal{opacity:1;translate:none}
+html[data-motion=off] body:before,html[data-motion=off] body:after,html[data-motion=off] .fx-trail{display:none}
+
+/* ===== Destaque principal para a feira ===== */
+.hero-grid{grid-template-columns:3fr 1fr}
+.capacity-hero{display:grid;grid-template-columns:1fr 1.35fr;align-items:center;gap:18px;min-height:330px;padding:34px}
+.fx-intro .fx-kicker{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8fe8cf}
+.fx-intro h2{font-size:clamp(44px,5vw,68px);line-height:1;margin:12px 0;letter-spacing:-2px;color:#fff}
+.fx-intro p.fx-lead{font-size:20px;font-weight:600;line-height:1.35;color:#fff;margin:0 0 10px}
+.fx-intro p.fx-text{color:#cfe0fa;margin:0 0 18px}
+.fx-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.fx-chips span{font-size:12px;padding:6px 11px;border-radius:20px;border:1px solid #ffffff3d;background:#ffffff12}
+.fx-intro #hero-stage{display:inline-block;font-size:12px;font-weight:600;padding:7px 13px;border-radius:20px;background:#ffffff1f;color:#fff}
+.fx-art{width:100%;max-width:520px;justify-self:center;overflow:visible}
+/* como funciona */
+.fx-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 22px;padding:0;list-style:none}
+.fx-flow li{position:relative;background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;transition:border-color .35s,box-shadow .35s,translate .35s}
+.fx-flow b{display:block;font-size:15px;margin:8px 0 3px}
+.fx-flow small{margin:0;font-size:12px}
+.fx-flow i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#3b82f61f;color:#3b82f6;font-style:normal;font-weight:700}
+.fx-flow li.on{border-color:#3b82f6;box-shadow:0 8px 24px #3b82f630;translate:0 -4px}
+.fx-flow li.on i{background:#3b82f6;color:#fff}
+:root[data-theme=dark] .fx-flow li{background:#141f30}
+:root[data-theme=dark] .fx-flow li.on{border-color:#6ea8ff}
+/* ocupação, agora junto das caixas */
+.fx-capacity{border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:0 0 6px}
+.fx-capacity .capacity-number{font-size:22px;letter-spacing:0;margin:0 0 8px;line-height:1.3}
+.fx-capacity .capacity-number span{font-size:13px}
+.fx-capacity .capacity-track{background:#8496b030}
+.fx-capacity .capacity-fill{background:#3b82f6}
+.fx-capacity .capacity-meta{color:inherit;opacity:.75;margin:8px 0 0}
+@media(max-width:1300px){.hero-grid{grid-template-columns:1fr}}
+@media(max-width:800px){.capacity-hero{grid-template-columns:1fr;padding:24px}.fx-flow{grid-template-columns:1fr 1fr;gap:10px}}
+</style>
+<script id="fx-robot">
+"use strict";
+// Desenho 3D em SVG, com medidas tiradas das vistas superior, lateral e isométrica do CAD. Somente visual.
+// Eixos: x = da base para o ponto de coleta; y = em direção às caixas; z = altura.
+const fxBot=(()=>{
+const AZ=40*Math.PI/180,S=Math.sin(AZ),C=Math.cos(AZ),SP=.42,CP=.908;
+const P=(x,y,z)=>[+(-x*S+y*C).toFixed(1),+((x*C+y*S)*SP-z*CP).toFixed(1)];
+const depth=(x,y,z)=>(x*C+y*S)*CP+z*SP;
+const shade=(hex,f)=>'#'+[1,3,5].map(i=>Math.min(255,Math.round(parseInt(hex.slice(i,i+2),16)*f)).toString(16).padStart(2,'0')).join('');
+const poly=(pts,fill,stroke='#00000050')=>`<polygon points="${pts.map(p=>P(...p)).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width=".9" stroke-linejoin="round"/>`;
+function box(x,y,z,dx,dy,h,c){const a=x-dx/2,b=x+dx/2,e=y-dy/2,f=y+dy/2,t=z+h;
+  return poly([[b,e,z],[b,f,z],[b,f,t],[b,e,t]],shade(c,.84))+poly([[a,f,z],[b,f,z],[b,f,t],[a,f,t]],shade(c,.7))+poly([[a,e,t],[b,e,t],[b,f,t],[a,f,t]],c);}
+const disc=(x,y,z,r,fill)=>{const[px,py]=P(x,y,z);return `<ellipse cx="${px}" cy="${py}" rx="${r}" ry="${r*SP}" fill="${fill}" stroke="#00000050"/>`;};
+function drum(x,y,z,r,h,c){const[px,a]=P(x,y,z),[,b]=P(x,y,z+h),ry=r*SP;
+  let out=`<path d="M${px-r} ${b}V${a}A${r} ${ry} 0 0 0 ${px+r} ${a}V${b}Z" fill="${shade(c,.86)}" stroke="#00000050"/>`;
+  for(let k=1;k<12;k++){const t=Math.PI*k/12,u=px-r*Math.cos(t),v=ry*Math.sin(t);out+=`<path d="M${u} ${a+v}V${b+v}" stroke="#00000014"/>`;}
+  return out+disc(x,y,z+h,r,c);}
+const trayPos={red:[90,324],blue:[230,324],green:[370,324]},pickup=[363,-6],color={red:'#a23f38',blue:'#3b4380',green:'#437447'};
+ const slot=n=>[0,0];
+const cube=(x,y,z,c)=>box(x,y,z,34,34,32,color[c]);
+// Peças fixas da bancada, desenhadas de trás para a frente.
+const fan=(()=>{let out=box(-140,3,110,100,102,30,'#26282e')+disc(-140,3,140,44,'#101115');
+  for(let k=0;k<7;k++){const t=k*Math.PI*2/7,q=(r,u)=>[-140+r*Math.cos(u),3+r*Math.sin(u),141];out+=poly([q(12,t),q(41,t+.15),q(41,t+.7),q(12,t+.55)],'#34373f','#000');}
+  return out+disc(-140,3,142,13,'#3d4049');})();
+const board=box(-92,224,0,124,192,8,'#d5d7da')+box(-92,168,8,62,48,5,'#1f8a3a')+box(-96,168,13,44,40,22,'#17191d')+box(-90,274,8,64,26,6,'#2c8a55')+box(-100,274,14,16,14,5,'#1b1d22');
+const plate=box(137,159,-7,618,518,7,'#4d5463');
+const base=drum(-212,0,66,17,34,'#d9dce2')+box(-96,2,0,192,152,110,'#f2ddd2')+fan+drum(0,0,0,76,103,'#f4d8cb')+drum(0,0,103,76,19,'#e9a9b6');
+function scene(trays,waiting){
+  let out=plate+base+board;
+  for(const key of ['red','blue','green']){
+    const[x,y]=trayPos[key];out+=box(x,y,0,100,92,34,'#d9dbdf');
+     out+=poly([[x-43,y-39,34],[x+43,y-39,34],[x+43,y+39,34],[x-43,y+39,34]],'#bfc3ca');
+     const count=Number(trays[key])||0;
+     if(count>0)out+=cube(x,y,34,key);
+     if(count>1)out+=cube(x-24,y+14,34,key);
+     if(count>2)out+=cube(x+22,y-12,34,key);
+     if(count>3)out+=cube(x,y,64,key);
+     const [tx,ty]=P(x,y,104);out+=`<text x="${tx}" y="${ty}" text-anchor="middle" font-size="18" font-weight="800" fill="currentColor">${count}</text>`;
+  }
+  const[x,y]=pickup;out+=box(x,y,0,112,90,75,'#e2e4e8');
+  const[tx,ty]=P(x+56,y,56);
+  out+=`<text transform="matrix(${C} ${S*SP} 0 1 ${tx} ${ty})" text-anchor="middle" font-size="14" font-weight="800" fill="#202329"><tspan x="0">COLOQUE</tspan><tspan x="0" dy="17">A PEÇA</tspan><tspan x="0" dy="17">AQUI</tspan></text>`;
+  if(waiting)out+=cube(x,y,75,waiting);
+  return out+box(x-8,y+32,75,26,16,18,'#f4f5f7');
+}
+// Silhuetas copiadas da vista lateral (pixels) e juntas de referência.
+const SJ=[607,251],EJ=[381,87],WJ=[180,103],K=1.14;
+const BRACKET=[[590,298],[570,265],[572,240],[590,230],[650,230],[678,242],[716,298]];
+const UPPER=[[588,272],[428,105],[398,114],[366,92],[372,70],[432,25],[447,20],[462,34],[630,232],[628,262]];
+const FORE=[[406,72],[385,57],[335,62],[152,89],[150,119],[295,111],[335,119],[390,116],[408,98]];
+const HUB=[[408,72],[390,57],[345,60],[318,80],[320,108],[345,119],[390,115],[409,95]];
+const WRIST=[[196,90],[142,90],[130,116],[97,121],[97,136],[130,135],[150,126],[196,119]];
+const PIN=[[119,100],[110,97],[110,150],[119,150]];
+const CUP=[[123,138],[113,138],[108,150],[115,160],[111,170],[105,181],[107,186],[133,186],[135,181],[127,170],[123,160],[128,150]];
+const L1=245,L2=177,SR=39,SZ=163,TR=53,TZ=72;
+function arm(yaw,e1,e2,e3,carry){
+  const rad=d=>d*Math.PI/180,c=Math.cos(rad(yaw)),s=Math.sin(rad(yaw));
+  const at=(r,w,z)=>[r*c-w*s,r*s+w*c,z];
+  const side=depth(-s,c,0)>0?1:-1; // face lateral voltada para a câmera
+  // Prisma: silhueta (r,z) com espessura lateral.
+  function prism(pts,half,off,fill){
+    const A=pts.map(p=>at(p[0],off-side*half,p[1])),B=pts.map(p=>at(p[0],off+side*half,p[1]));
+    const faces=pts.map((_,i)=>{const j=(i+1)%pts.length,q=[A[i],A[j],B[j],B[i]];return {q,d:q.reduce((n,v)=>n+depth(...v),0),f:.7+.22*Math.abs(Math.sin(i*1.7))};}).sort((a,b)=>a.d-b.d);
+    return faces.map(f=>poly(f.q,shade(fill,f.f),'#00000030')).join('')+poly(B,fill,'#00000070');
+  }
+  // Leva a silhueta desenhada para a posição atual das juntas.
+  const place=(pts,ref,pos,turn)=>pts.map(p=>{const u=(ref[0]-p[0])/K,v=(ref[1]-p[1])/K,t=rad(turn);return [pos[0]+u*Math.cos(t)-v*Math.sin(t),pos[1]+u*Math.sin(t)+v*Math.cos(t)];});
+  const ang=(a,b)=>Math.atan2(a[1]-b[1],a[0]-b[0])*180/Math.PI;
+  const step=(p,len,e)=>[p[0]+len*Math.cos(rad(e)),p[1]+len*Math.sin(rad(e))];
+  const J1=[SR,SZ],J2=step(J1,L1,e1),J3=step(J2,L2,e2);
+  const t1=e1-ang(SJ,EJ),t2=e2-ang(EJ,WJ);
+  const knob=(p,w,r)=>{const[x,y]=P(...at(p[0],w,p[1]));return `<circle cx="${x}" cy="${y}" r="${r}" fill="#23262d" stroke="#c9ced8" stroke-width="3"/>`;};
+  const bracket=w=>prism(place(BRACKET,SJ,J1,0),7,w,'#efb3bf')+(w*side>0?prism(place([[628,244],[578,244],[578,272],[628,272]],SJ,J1,0),17,w+side*23,'#25272d')+knob(J1,w+side*42,6):'');
+  const wristTip=place([[120,186]],WJ,J3,e3)[0];
+  let out=bracket(-34*side)+prism(place(UPPER,SJ,J1,t1),19,0,'#f0c4f0')+bracket(34*side)
+    +prism(place([[420,74],[368,70],[366,108],[416,110]],EJ,J2,t2),18,-40,'#25272d')
+    +prism(place(FORE,EJ,J2,t2),13,0,'#a6edf6')+prism(place(HUB,EJ,J2,t2),27,0,'#a6edf6')+knob(J2,side*29,10)
+    +prism(place(WRIST,WJ,J3,e3),22,0,'#b4f0f8')+knob(J3,side*24,6)
+    +prism(place(PIN,WJ,J3,e3),4,0,'#5d4526')+prism(place(CUP,WJ,J3,e3),12,0,'#c9a46c');
+  const T=at(wristTip[0],0,wristTip[1]);
+  if(carry)out+=cube(T[0],T[1],T[2]-32,carry);
+  return {svg:out,tip:P(...T)};
+}
+// Cinemática inversa: leva a ventosa ao ponto (alcance r, altura z).
+function solve(r,z){const x=r-SR-TR,y=z+TZ-SZ,d=Math.max(70,Math.min(L1+L2-1,Math.hypot(x,y)));
+  const e1=Math.atan2(y,x)+Math.acos(Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))));
+  const e2=Math.atan2(y-L1*Math.sin(e1),x-L1*Math.cos(e1));return [e1*180/Math.PI,e2*180/Math.PI,0];}
+return {scene,arm,solve,trayPos,pickup,slot};
+})();
+</script>
+<script id="fx-script">
+"use strict";
+// Camada somente de exibição. Lê o estado do painel; nunca chama issue(), target() ou run().
+(()=>{
+const root=document.documentElement,main=document.querySelector('.app-main');
+const el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e;};
+const NS='http://www.w3.org/2000/svg';
+const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
+
+/* --- liga/desliga animações (padrão: preferência do sistema) --- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let motion=!reduce.matches;
+const toggle=el('button');toggle.id='fx-toggle';toggle.type='button';
+function applyMotion(){root.dataset.motion=motion?'on':'off';toggle.textContent=motion?'✦ Animações':'Animações off';toggle.setAttribute('aria-pressed',String(motion));toggle.disabled=reduce.matches;toggle.title=reduce.matches?'O sistema pede redução de movimento':'Ligar ou desligar animações';}
+try{if(localStorage.getItem('dum-e-ui-motion')==='off')motion=false;}catch{}
+toggle.onclick=()=>{motion=!motion;try{localStorage.setItem('dum-e-ui-motion',motion?'on':'off');}catch{}applyMotion();};
+reduce.addEventListener('change',()=>{motion=!reduce.matches;applyMotion();});
+document.querySelector('.top-actions').prepend(toggle);applyMotion();
+
+/* --- braço ao vivo --- */
+const twin=el('section','box',`
+<div class="fx-head"><h2>Braço ao vivo</h2><span class="fx-mode" data-mode="off">DESCONECTADO · HOME</span></div>
+<div class="fx-twin">
+ <figure class="fx-stage"><svg id="fx-side" viewBox="-385 -400 830 670" role="img" aria-label="Vista 3D ilustrativa do braço"><g class="fx-bot"></g><polyline class="fx-trail"/><circle class="fx-suck" r="20"/><circle class="fx-suck" r="20"/><circle class="fx-suck" r="20"/></svg><figcaption>Modelo 3D do projeto</figcaption></figure>
+ <figure class="fx-stage"><svg viewBox="0 0 220 220" role="img" aria-label="Rotação da base vista de cima">
+  <g fill="none" stroke="#6ea8ff45"><circle cx="110" cy="110" r="92"/><circle cx="110" cy="110" r="60"/><circle cx="110" cy="110" r="28"/><path d="M110 12V208M12 110H208"/></g>
+  <path class="fx-radar" d="M110 110L110 18A92 92 0 0 1 175 45Z" fill="#42d6b018"/>
+  <g class="fx-top"><path d="M110 110V30" stroke="#6aa8ff" stroke-width="13" stroke-linecap="round"/><circle cx="110" cy="30" r="9" fill="#42d6b0"/></g>
+  <circle class="fx-joint" cx="110" cy="110" r="17"/>
+ </svg><figcaption>Base vista de cima</figcaption></figure>
+</div>
+<div class="fx-readout"><div>Servo 1 · base<b></b></div><div>Servo 2 · ombro<b></b></div><div>Servo 3<b></b></div><div>Servo 4<b></b></div></div>
+<div class="fx-foot"><button type="button" id="fx-sim">▶ Simular rota na tela</button><small id="fx-note">Desenho ilustrativo dos ângulos comandados (não é medição nem escala real). A simulação não envia nada ao Pico.</small></div>`);
+twin.id='twin-dashboard';
+$('controls').before(twin);
+const q=s=>twin.querySelector(s),qa=s=>[...twin.querySelectorAll(s)];
+const bot=q('.fx-bot'),sucks=qa('.fx-suck'),reads=qa('.fx-readout b'),mode=q('.fx-mode'),trail=q('.fx-trail'),tool=q('.fx-tool'),top3=q('.fx-top'),simBtn=q('#fx-sim');
+
+let sim=null,shown=null,trailPts=[],visible=true;
+function realAngles(){
+  if(!link||!state)return HOME.slice();
+  const a=state.ang.slice();
+  for(const i of axes)a[i]=Number($('s'+i).value);
+  if(state.moving)for(const i of axes)a[i]=state.ang[i];
+  return a;
+}
+function stopSim(){sim=null;simBtn.textContent='▶ Simular rota na tela';trailPts=[];}
+const armBusy=()=>running||capturing&&document.body.dataset.sensorBusy!=='true'||!!state?.moving||held.size>0||pending.size>0;
+simBtn.onclick=()=>{
+  if(sim){stopSim();return;}
+  if(!points.length){toast('Salve ao menos um destino para simular a rota.','bad');return;}
+  if(armBusy()){toast('Aguarde o braço parar para simular.','bad');return;}
+  const path=[realAngles(),...points.map(p=>p.angles.slice())];
+  sim={path,times:points.map(p=>effectiveTime(p.duration)),i:0,t0:performance.now()};
+  trailPts=[];simBtn.textContent='■ Parar simulação';
+};
+function simAngles(now){
+  let k=(now-sim.t0)/sim.times[sim.i];
+  if(k>=1){sim.i++;sim.t0=now;k=0;if(sim.i>=sim.times.length){const end=sim.path.at(-1);stopSim();return end;}}
+  const e=k*k*(3-2*k),a=sim.path[sim.i],b=sim.path[sim.i+1];
+  return a.map((v,j)=>v+(b[j]-v)*e);
+}
+function trayState(){
+   const t={red:0,blue:0,green:0};
+   document.querySelectorAll('.box-destination').forEach(el=>t[el.dataset.color]=Number(el.dataset.count)||0);
+  return t;
+}
+function draw(a){
+  const d1=a[1],d2=d1-(a[2]-90),d3=d2+(a[3]-90);
+  const robot=fxBot.arm(a[0]-90,d1,d2,d3);
+  bot.innerHTML=fxBot.scene(trayState(),null)+robot.svg;
+  const tip=robot.tip;sucks.forEach(c=>{c.setAttribute('cx',tip[0]);c.setAttribute('cy',tip[1]);});
+  top3.setAttribute('transform',`rotate(${a[0]-90} 110 110)`);
+  const r=a.map(Math.round);
+  [r[0]+'°',r[1]+'°',r[2]+'°',r[3]+'°'].forEach((t,i)=>setText(reads[i],t));
+  return tip;
+}
+window.addEventListener('dum-e-slots',()=>{if(shown)draw(shown);});
+let lastFrame=performance.now();
+function frame(now){
+  const dt=Math.min(100,now-lastFrame);lastFrame=now;
+  if(sim&&armBusy())stopSim();
+  const goal=sim?simAngles(now):realAngles();
+  const k=motion&&!sim?1-Math.exp(-dt/90):1;
+  const prev=shown;
+  shown=prev?prev.map((v,i)=>Math.abs(goal[i]-v)<.05?goal[i]:v+(goal[i]-v)*k):goal.slice();
+  const moved=!prev||shown.some((v,i)=>v!==prev[i]);
+  if(visible&&(moved||trailPts.length)){
+    const tip=draw(shown);
+    if(moved&&motion)trailPts.push(tip.map(v=>v.toFixed(1)));
+    if(trailPts.length>45||!moved)trailPts.shift();
+    trail.setAttribute('points',trailPts.join(' '));
+  }
+  requestAnimationFrame(frame);
+}
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&shown)draw(shown);}).observe(twin);
+
+/* --- medidores nos cartões dos servos --- */
+const gauges=axes.map(i=>{
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 120 68');svg.setAttribute('class','fx-gauge');svg.setAttribute('aria-hidden','true');
+  svg.innerHTML='<path class="bg" d="M12 60A48 48 0 0 1 108 60"/><path class="val" pathLength="100" d="M12 60A48 48 0 0 1 108 60"/><line x1="60" y1="60" x2="22" y2="60"/><circle cx="60" cy="60" r="4"/>';
+  $('s'+i).before(svg);
+  return {i,val:svg.querySelector('.val'),needle:svg.querySelector('line'),last:null};
+});
+function paintGauges(){
+  for(const g of gauges){
+    const a=link&&state?Number($('s'+g.i).value):HOME[g.i];
+    if(a===g.last)continue;g.last=a;
+    g.val.style.strokeDashoffset=100-a/1.8;g.needle.style.transform=`rotate(${a}deg)`;
+  }
+}
+document.addEventListener('keydown',e=>{if(keys[e.code]&&held.has(e.code))lightKey(e.code,true);});
+document.addEventListener('keyup',e=>{if(keys[e.code])lightKey(e.code,false);});
+window.addEventListener('blur',()=>document.querySelectorAll('.fx-key').forEach(k=>k.classList.remove('fx-key')));
+function lightKey(code,on){
+  const label={KeyA:'A',KeyD:'D',KeyS:'S',KeyW:'W',ArrowLeft:'←',ArrowRight:'→',ArrowDown:'↓',ArrowUp:'↑'}[code];
+  document.querySelectorAll('#card'+keys[code][0]+' kbd').forEach(k=>{if(k.textContent===label)k.classList.toggle('fx-key',on);});
+}
+
+/* --- avisos flutuantes --- */
+const toasts=el('div','fx-toasts');toasts.setAttribute('aria-hidden','true');document.body.append(toasts);
+function toast(text,kind=''){
+  const t=el('div','fx-toast '+kind);t.textContent=text;toasts.append(t);
+  while(toasts.children.length>3)toasts.firstChild.remove();
+  setTimeout(()=>t.classList.add('out'),3600);setTimeout(()=>t.remove(),4000);
+}
+
+/* --- progresso da rota --- */
+const run=el('div','fx-run','<div class="fx-run-track"><div class="fx-run-bar"></div></div><small></small>');
+$('program-status').after(run);
+function progress(){
+  const m=running&&$('program-status').textContent.match(/\((\d+)\/(\d+)\)$/);
+  if(m){run.classList.add('show');run.querySelector('.fx-run-bar').style.width=((m[1]-.5)/m[2]*100)+'%';setText(run.querySelector('small'),`Trecho ${m[1]} de ${m[2]}`);}
+  else if(!running)run.classList.remove('show');
+}
+new MutationObserver(()=>{
+  const text=$('program-status').textContent;progress();
+  if(/^(Rota concluída|Home alcançada)/.test(text))toast(text,'ok');
+  else if(/^Destino \d+ salvo|atualizada\.|adicionada à rota|destinos adicionados|^Home do painel salva/.test(text))toast(text,'ok');
+}).observe($('program-status'),{childList:true,characterData:true,subtree:true});
+let knownPoints=points.length;
+new MutationObserver(()=>{
+  if(points.length>knownPoints)[...$('points').children].slice(knownPoints).forEach(li=>li.classList.add('fx-new'));
+  knownPoints=points.length;
+}).observe($('points'),{childList:true});
+
+/* --- estado da conexão --- */
+const dot=el('span','fx-dot');dot.setAttribute('aria-hidden','true');$('status').before(dot);
+const card=$('connect').closest('section');
+let wasOn=false,lastError='';
+function sync(){
+  const on=!!link&&!!state;
+  card.dataset.link=connecting&&link!==null||$('status').textContent==='Conectando…'?'wait':!on?'off':!state.pronto?'warn':state.moving?'moving':'on';
+  if(on!==wasOn){wasOn=on;toast(on?'Pico conectado':'Pico desconectado',on?'ok':'bad');stopSim();}
+  const err=$('error').textContent;if(err&&err!==lastError&&on)toast(err,'bad');lastError=err;
+  const active=running||!!state?.moving;
+  document.body.classList.toggle('fx-running',active);
+  for(const id of ['stop','design-stop'])$(id).classList.toggle('fx-alert',active);
+  const m=sim?'sim':on?'live':'off';
+  mode.dataset.mode=m;setText(mode,m==='sim'?'SIMULAÇÃO · BRAÇO PARADO':m==='live'?(state.moving?'AO VIVO · MOVENDO':'AO VIVO'):'DESCONECTADO · HOME');
+  twin.classList.toggle('fx-sucking',!!state?.vacuum?.motor&&!sim);
+  paintGauges();progress();
+}
+setInterval(sync,100);sync();
+
+
+
+
+
+
+
+
+/* --- onda no clique --- */
+document.addEventListener('pointerdown',e=>{
+  if(!motion||!e.target.closest('button:not(:disabled),.topnav a,.sidebar a,.hero-bottom a'))return;
+  const r=el('span','fx-ripple');r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.append(r);setTimeout(()=>r.remove(),600);
+},{passive:true});
+
+/* --- entrada ao rolar, barra de leitura e menu que acompanha a rolagem --- */
+const topLink=el('a');topLink.href='#twin-dashboard';topLink.textContent='Braço';
+document.querySelector('.topnav a[href="#controls"]').before(topLink);
+if(motion){
+  const io=new IntersectionObserver(entries=>{
+    let n=0;
+    for(const e of entries)if(e.isIntersecting){
+      const t=e.target;io.unobserve(t);t.style.animationDelay=(n++*70)+'ms';t.classList.remove('fx-reveal');t.classList.add('fx-in');
+      t.addEventListener('animationend',function done(ev){if(ev.target!==t||ev.animationName!=='fx-in')return;t.classList.remove('fx-in');t.style.animationDelay='';t.removeEventListener('animationend',done);});
+    }
+  },{rootMargin:'0px 0px -30px'});
+  main.querySelectorAll(':scope>.box,#controls .card').forEach(s=>{if(s.getBoundingClientRect().top>innerHeight*.9){s.classList.add('fx-reveal');io.observe(s);}});
+}
+const bar=el('div','fx-progress');bar.setAttribute('aria-hidden','true');document.body.append(bar);
+const links=[...document.querySelectorAll('.sidebar nav a,.topnav a')];
+const targets=[...new Set(links.map(a=>a.hash.slice(1)))].map($).filter(Boolean);
+let ticking=false;
+function onScroll(){
+  ticking=false;
+  const max=root.scrollHeight-innerHeight;bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  let current='overview',best=-Infinity;
+  for(const t of targets){if(t.id==='overview')continue;const y=t.getBoundingClientRect().top;if(y<innerHeight*.35&&y>best){best=y;current=t.id;}}
+  const top=links.filter(a=>a.closest('.topnav')),has=top.some(a=>a.hash==='#'+current);
+  links.forEach(a=>{if(a.closest('.topnav')&&!has)return;a.classList.toggle('active',a.hash==='#'+current);});
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll);}},{passive:true});onScroll();
+
+requestAnimationFrame(frame);
+})();
+</script>
+
+<script id="fx-showcase">
+"use strict";
+// Apresentação para a feira. Somente exibição: não envia comandos.
+(()=>{
+const $q=s=>document.querySelector(s);
+const hero=$q('.capacity-hero'),stage=$('hero-stage');
+// A ocupação sai do destaque e vai para a seção das caixas (mesmos elementos e IDs).
+const box=document.createElement('div');box.className='fx-capacity';
+box.append(hero.querySelector('.capacity-number'),hero.querySelector('.capacity-track'),hero.querySelector('.capacity-meta'));
+$q('#trays-dashboard .tray-legend').after(box);
+hero.querySelector('.hero-label').remove();hero.querySelector('.hero-bottom').remove();
+hero.insertAdjacentHTML('beforeend',`<div class="fx-intro">
+<span class="fx-kicker">TCC · Técnico em Automação Industrial</span><h2>DUM-E</h2>
+<p class="fx-lead">Braço robótico que separa peças por cor</p>
+<p class="fx-text">Um sensor identifica a cor, a ventosa pega a peça e o braço a leva até a caixa certa.</p>
+<div class="fx-chips"><span>Raspberry Pi Pico</span><span>4 servos · PCA9685</span><span>Sensor TCS34725</span><span>Ventosa a vácuo</span></div></div>
+<svg class="fx-art" viewBox="-385 -330 830 600" role="img" aria-label="Animação ilustrativa do braço separando peças nas caixas"></svg>`);
+const art=hero.querySelector('.fx-art'),COL=['red','blue','green'];
+const yawOf=p=>Math.atan2(p[1],p[0])*180/Math.PI,rOf=p=>Math.hypot(...p);
+let clock=0,last=0,seen=true;
+new IntersectionObserver(es=>seen=es[0].isIntersecting).observe(art);
+const CYCLE=5200;
+function pose(ms){
+   const n=Math.floor(ms/CYCLE)%12,t=(ms%CYCLE)/CYCLE,key=COL[n%3],off=[0,0];
+  const to=[fxBot.trayPos[key][0]+off[0],fxBot.trayPos[key][1]+off[1]],from=fxBot.pickup;
+  const A=[yawOf(from),rOf(from)],B=[yawOf(to),rOf(to)],HI=215;
+  // [instante, giro, alcance, altura]
+  const k=[[0,...A,HI],[.14,...A,108],[.22,...A,108],[.34,...A,HI],[.54,...B,HI],[.66,...B,66],[.72,...B,66],[.82,...B,HI],[1,...A,HI]];
+  let i=0;while(t>k[i+1][0])i++;
+  let f=(t-k[i][0])/(k[i+1][0]-k[i][0]);f=f*f*(3-2*f);
+  const v=[1,2,3].map(q=>k[i][q]+(k[i+1][q]-k[i][q])*f);
+   const trays={red:0,blue:0,green:0};
+   for(let m=0;m<n+(t>=.69?1:0);m++)trays[COL[m%3]]++;
+  const carry=t>=.18&&t<.69?key:null;
+  const waiting=t<.18?key:t>.85?COL[(n+1)%3]:null;
+  return fxBot.scene(trays,waiting)+fxBot.arm(v[0],...fxBot.solve(v[1],v[2]),carry).svg;
+}
+let drawn=false;
+function loop(now){
+  const on=document.documentElement.dataset.motion==='on';
+  if(now-last>=33){
+    if(on&&seen){clock+=Math.min(100,now-last);art.innerHTML=pose(clock);drawn=false;}
+    else if(!on&&!drawn){art.innerHTML=pose(CYCLE*3+CYCLE*.45);drawn=true;}
+    last=now;
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+hero.querySelector('.fx-intro').append(stage);
+$q('.app-header h1').textContent='Painel do projeto';
+$q('.app-header p').textContent='Demonstração e controle do braço robótico.';
+
+const flow=document.createElement('ol');flow.className='fx-flow';flow.setAttribute('aria-label','Como funciona');
+flow.innerHTML=[['Identifica','O sensor lê a cor da peça'],['Coleta','A ventosa pega a peça'],['Entrega','Leva à caixa da cor'],['Retorna','Volta e aguarda a próxima']].map((s,i)=>`<li><i>${i+1}</i><b>${s[0]}</b><small>${s[1]}</small></li>`).join('');
+$q('.hero-grid').after(flow);
+// Durante a separação, a etapa vem do estado do Pico; parado, o destaque apenas percorre a explicação.
+const items=[...flow.children];let grabbed=false,released=false,tick=0;
+setInterval(()=>{
+  let step;
+  if(document.body.dataset.sortWorking==='true'){
+    if(state?.vacuum?.release)released=true;
+    if(state?.vacuum?.motor)grabbed=true;
+    step=released?(state?.vacuum?.release?2:3):grabbed?2:1;
+  }else{
+    grabbed=released=false;
+    step=document.documentElement.dataset.motion==='on'?Math.floor(++tick/8)%4:-1;
+  }
+  items.forEach((li,i)=>li.classList.toggle('on',i===step));
+},250);
+})();
+</script>
+
+<style>
+.box-destination{padding:18px!important;text-align:left;min-width:0}
+.box-art{display:block;width:100%;height:110px;margin:8px 0;color:var(--piece-light,#5681bd)}
+.box-destination.red .box-art{color:#d64c4c}.box-destination.blue .box-art{color:#377ddd}.box-destination.green .box-art{color:#25965c}
+.box-meter{height:9px;border-radius:8px;background:#8b98aa33;overflow:hidden}.box-meter>div{height:100%;background:var(--piece-light,#5681bd);transition:width .2s}
+.box-destination.red .box-meter>div{background:#d64c4c}.box-destination.blue .box-meter>div{background:#377ddd}.box-destination.green .box-meter>div{background:#25965c}
+.box-state{font-weight:700;margin:8px 0}.box-destination[data-status=reserved] .box-state{color:#b67b20}
+.box-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box-fields label{font-size:12px;font-weight:600;min-width:0}.box-fields input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px;border:1px solid #8899aa;border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:16px}
+.box-actions{display:grid;gap:6px;margin:12px 0}.box-actions button{margin:0;width:100%;white-space:normal;font-size:12px;padding:10px}
+.box-route-list{font-size:12px;padding-left:22px;overflow-wrap:anywhere}.box-route-status{font-size:12px;cursor:pointer}
+@media(max-width:750px){#sort-slots.trays{grid-template-columns:1fr!important}}
+</style>
+</html>
